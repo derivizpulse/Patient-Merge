@@ -1,0 +1,9 @@
+{
+  "name": "patient-merge",
+  "version": "1.0.0",
+  "description": "Patient Merge UI prototype",
+  "scripts": {
+    "dev": "python3 -m http.server 4000",
+    "start": "python3 -m http.server 4000"
+  }
+}
