@@ -510,7 +510,8 @@ button.cfc-button svg{flex-shrink:0;}
 }
 .unlink-modal .modal-body {
   flex: 1;
-  overflow-y: auto;
+  overflow: hidden;
+  min-height: 0;
   padding: 18px 24px 14px;
   display: flex;
   flex-direction: column;
@@ -567,7 +568,7 @@ button.cfc-button svg{flex-shrink:0;}
 /* pt-role-badge replaced by cfc-tag */
 
 /* option list */
-.opt-list{ display:flex;flex-direction:column;gap:10px; }
+.opt-list{ display:flex;flex-direction:column;gap:10px;flex-shrink:0; }
 .opt-row{
   display:flex;align-items:flex-start;gap:12px;
   padding:13px 14px;border:1.5px solid var(--g20);border-radius:var(--r-sm);
@@ -589,8 +590,10 @@ button.cfc-button svg{flex-shrink:0;}
   border:1px solid var(--g20);border-radius:var(--r-sm);
   overflow:hidden;background:var(--g00);display:none;
   margin-top:2px;
+  flex:1;
+  min-height:0;
 }
-.move-section.visible{ display:block; }
+.move-section.visible{ display:flex;flex-direction:column; }
 
 .group-search-wrap{
   display:flex;align-items:center;gap:8px;
@@ -610,7 +613,12 @@ button.cfc-button svg{flex-shrink:0;}
   background:var(--g05);border-bottom:1px solid var(--g20);
 }
 
-.group-list{ max-height:420px;overflow-y:auto; }
+.group-list{
+  flex:1;
+  min-height:180px;
+  max-height:none;
+  overflow-y:auto;
+}
 
 .group-card{
   padding:12px 14px;cursor:pointer;
