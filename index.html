@@ -607,12 +607,6 @@ button.cfc-button svg{flex-shrink:0;}
 }
 .group-search-input::placeholder{ color:var(--g40); }
 
-.group-list-label{
-  padding:6px 12px;font-size:var(--text-xs);font-weight:700;
-  color:var(--g40);text-transform:uppercase;letter-spacing:.5px;
-  background:var(--g05);border-bottom:1px solid var(--g20);
-}
-
 .group-list{
   flex:1;
   min-height:180px;
@@ -745,6 +739,10 @@ button.cfc-button svg{flex-shrink:0;}
           <a href="#">Encompass Dental</a><span class="bc-sep">:</span>
           <span>Conversion 1</span>
         </div>
+        <button type="button" class="add-btn" onclick="openCreateGroupDrawer()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create Group
+        </button>
         <button class="cfc-button cfc-button--primary" onclick="toast('Practice info loaded','info')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;margin-right:4px;"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
           Practice Info
@@ -880,10 +878,7 @@ button.cfc-button svg{flex-shrink:0;}
             autocomplete="off" />
         </div>
 
-        <!-- Suggested header -->
-        <div class="group-list-label" id="groupListLabel">Suggested Groups</div>
-
-        <!-- Card list -->
+        <!-- Card list (populated only after user searches) -->
         <div class="group-list" id="groupList"></div>
 
         <!-- Field validation error -->
@@ -1004,6 +999,73 @@ button.cfc-button svg{flex-shrink:0;}
   </div>
 </div>
 
+<!-- ── CREATE GROUP DRAWER (ungrouped patients only) ─────────── -->
+<div class="drw-overlay" id="createGroupDrawer" onclick="if(event.target===this)closeCreateGroupDrawer()">
+  <div class="drawer">
+    <div class="drw-head">
+      <span class="drw-title">Create Merge Group</span>
+      <button type="button" class="drw-close" onclick="closeCreateGroupDrawer()">✕</button>
+    </div>
+    <div class="drw-subhead">
+      <span class="drw-list-title">Patients not in a merge group</span>
+      <span class="drw-cnt" id="cgCnt">| 0</span>
+      <div class="chips" id="cgChips"></div>
+    </div>
+    <div class="drw-body">
+      <table class="dtbl">
+        <thead>
+          <tr>
+            <th>
+              <label class="cfc-field-check">
+                <input class="cfc-field-check__input" type="checkbox" id="cgSelAll" onchange="toggleCgSelAll(this)" />
+                <div class="cfc-field-check__body"></div>
+              </label>
+            </th>
+            <th>First Name
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="first" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Last Name
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="last" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Location Name
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="loc" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Patient ID
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="patId" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>DOB
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="dob" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Gender
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="gender" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Type
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="type" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>SSN
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="ssn" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Mobile
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="mobile" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+            <th>Email ID
+              <div class="dcol-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input data-col="email" oninput="cgFilter(this)" placeholder="Search"/></div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="cgTbody"></tbody>
+      </table>
+    </div>
+    <div class="drw-foot">
+      <div class="sel-info"><strong id="cgSelCnt">0</strong> patient(s) selected</div>
+      <div class="cfc-button-group cfc-button-group--right">
+        <button type="button" class="cfc-button cfc-button--secondary" onclick="closeCreateGroupDrawer()">Cancel</button>
+        <button type="button" class="cfc-button cfc-button--primary" onclick="doCreateGroupFromDrawer()">Create group</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── CUSTOMISE DRAWER ───────────────────────────────────────── -->
 <div class="cust-overlay" id="custOverlay" onclick="if(event.target===this)closeCust()">
   <div class="cust-drawer">
@@ -1093,6 +1155,7 @@ let unlinkTarget = null;
 let verifyGid = null, verifyToggleEl = null;
 let addGid = null;
 let drwFilters = {}, drwSel = new Set(), drwVisible = pool.map(p=>p.id);
+let cgBaseList = [], cgSel = new Set(), cgFilters = {}, cgVisible = [];
 
 // ── RENDER ─────────────────────────────────────────────────────
 function render() {
@@ -1147,6 +1210,45 @@ function renderGroup(g) {
   </div>`;
 }
 
+function mergeConfidenceBadge(conf) {
+  if (typeof conf !== 'number' || Number.isNaN(conf)) {
+    return `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">${conf}%</span>`;
+  }
+  const tier = conf >= 95 ? 'cfc-tag--green' : conf >= 76 ? 'cfc-tag--orange' : 'cfc-tag--red';
+  return `<span class="cfc-tag cfc-tag--fill ${tier} merge-badge">${conf}%</span>`;
+}
+
+/** Match score vs anchor patient (primary) for newly linked rows — not a fixed 100%. */
+function computePatientMatchConfidence(anchor, probe) {
+  if (!anchor || !probe) return 72;
+  let pts = 0, max = 0;
+  const weights = { patId: 28, first: 14, last: 14, dob: 16, gender: 6, type: 6, loc: 6, ssn: 5, mobile: 5, email: 4 };
+  for (const [k, w] of Object.entries(weights)) {
+    max += w;
+    const a = String(anchor[k] ?? '').trim().toLowerCase();
+    const b = String(probe[k] ?? '').trim().toLowerCase();
+    if (!a || !b) continue;
+    if (a === b) {
+      pts += w;
+      continue;
+    }
+    if (k === 'patId' || k === 'mobile') {
+      const da = a.replace(/\D/g, '');
+      const db = b.replace(/\D/g, '');
+      if (da.length >= 7 && db.length >= 7 && (da === db || da.slice(-10) === db.slice(-10))) pts += w * 0.9;
+    } else if (k === 'email' && a.includes('@') && b.includes('@')) {
+      const [ua, da] = a.split('@');
+      const [ub, dbDom] = b.split('@');
+      if (a === b) pts += w;
+      else if (da === dbDom && (ua === ub || ua.includes(ub) || ub.includes(ua))) pts += w * 0.72;
+    } else if ((k === 'first' || k === 'last') && a.length >= 2 && b.length >= 2) {
+      if (a.startsWith(b.slice(0, 3)) || b.startsWith(a.slice(0, 3))) pts += w * 0.55;
+    }
+  }
+  const raw = max ? (pts / max) * 100 : 70;
+  return Math.round(Math.min(99, Math.max(52, raw)));
+}
+
 function renderRow(g, p) {
   const isPrimary = p.conf === 'primary';
   const primary = g.patients.find(q => q.conf === 'primary');
@@ -1154,10 +1256,9 @@ function renderRow(g, p) {
   const dot = p.type==='Ortho'?'dot-o':p.type==='Perio'?'dot-p':'dot-g';
   const badge = isPrimary
     ? `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">PRIMARY</span>`
-    : p.conf===100   ? `<span class="cfc-tag cfc-tag--fill cfc-tag--green merge-badge">100%</span>`
-    : p.conf===87.5  ? `<span class="cfc-tag cfc-tag--fill cfc-tag--orange merge-badge">87.5%</span>`
-    : p.conf===75    ? `<span class="cfc-tag cfc-tag--fill cfc-tag--red merge-badge">75%</span>`
-    : `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">${p.conf}%</span>`;
+    : typeof p.conf === 'number'
+      ? mergeConfidenceBadge(p.conf)
+      : `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">${p.conf}%</span>`;
 
   return `<tr id="r-${p.id}">
     <td><a class="loc-link" href="#" onclick="return false">${p.loc}</a></td>
@@ -1289,16 +1390,12 @@ function openUnlink(pid, name, patId, loc, gid) {
 
   // Reset state
   selectedTargetGid = null;
-  _allScoredGroups  = [];
   document.getElementById('groupSearchInput').value = '';
-  document.getElementById('groupListLabel').textContent = 'Suggested Groups';
   document.getElementById('selectedGroupBanner').classList.remove('visible');
   clearFieldError();
+  renderGroupList('');
 
-  // Build suggestions (sets _allScoredGroups + renders list)
-  buildSuggestions(name, gid);
-
-  // Reset to default option (after suggestions so list is ready)
+  // Reset to default option
   selectUnlinkOpt(1, true);
 
   openOverlay('unlinkOverlay');
@@ -1308,7 +1405,6 @@ function closeUnlinkModal() {
   closeOverlay('unlinkOverlay');
   unlinkOpt = 1;
   selectedTargetGid = null;
-  _allScoredGroups  = [];
 }
 
 function selectUnlinkOpt(n, silent) {
@@ -1334,12 +1430,8 @@ function selectUnlinkOpt(n, silent) {
 }
 
 // ── Group list (inline, no dropdown) ───────────────────────────
-let _allScoredGroups = []; // cached scored list for current patient
-
 function onGroupSearch(val) {
   const q = val.trim().toLowerCase();
-  const label = document.getElementById('groupListLabel');
-  label.textContent = q ? 'Search Results' : 'Suggested Groups';
   renderGroupList(q);
 }
 
@@ -1348,8 +1440,7 @@ function renderGroupList(q) {
   let items;
 
   if (!q) {
-    // Show scored suggestions
-    items = _allScoredGroups;
+    items = [];
   } else {
     // Filter all groups by search
     items = allGroups
@@ -1367,7 +1458,9 @@ function renderGroupList(q) {
 
   const list = document.getElementById('groupList');
   if (!items.length) {
-    list.innerHTML = `<div class="group-list-empty">No matching groups found</div>`;
+    list.innerHTML = q
+      ? `<div class="group-list-empty">No matching groups found</div>`
+      : `<div class="group-list-empty">Search by name, Patient ID, or location to find a merge group.</div>`;
     return;
   }
 
@@ -1477,25 +1570,8 @@ function clearSelectedGroup() {
   document.getElementById('selectedGroupBanner').classList.remove('visible');
   document.getElementById('groupSearchInput').value = '';
   document.querySelectorAll('.group-card').forEach(el => el.classList.remove('gc-selected'));
-  document.getElementById('groupListLabel').textContent = 'Suggested Groups';
   renderGroupList('');
   clearFieldError();
-}
-
-// ── Build suggestions on open ───────────────────────────────────
-function buildSuggestions(patientName, currentGid) {
-  const allGroups = [...pending, ...validated].filter(g => g.id !== currentGid);
-  const nameParts = patientName.toLowerCase().split(' ');
-  _allScoredGroups = allGroups.map(g => {
-    const primary = g.patients.find(p=>p.conf==='primary');
-    if (!primary) return null;
-    const pname   = `${primary.first} ${primary.last}`.toLowerCase();
-    const matches = nameParts.filter(w => pname.includes(w)).length;
-    const score   = Math.round((matches / Math.max(nameParts.length,1)) * 100);
-    return { g, primary, score };
-  }).filter(Boolean).sort((a,b)=>b.score-a.score);
-
-  renderGroupList('');
 }
 
 // Mask middle of name for HIPAA display
@@ -1573,7 +1649,8 @@ function doUnlink() {
       return;
     }
 
-    patient.conf = Math.round(70 + Math.random() * 20); // assign tentative confidence
+    const tgtPrimary = target.patients.find(q => q.conf === 'primary') || target.patients[0];
+    patient.conf = computePatientMatchConfidence(tgtPrimary, patient);
     target.patients.push(patient);
 
     // Re-render target group
@@ -1627,6 +1704,7 @@ function doVerify() {
 
 // ── ADD PATIENT DRAWER ─────────────────────────────────────────
 function openDrawer(gid) {
+  closeCreateGroupDrawer();
   addGid = gid;
   drwSel = new Set(); drwFilters = {};
   drwVisible = pool.map(p=>p.id);
@@ -1712,11 +1790,14 @@ function doAddFromDrawer() {
   const gs = curTab==='pending'?pending:validated;
   const g = gs.find(x=>x.id===addGid);
   if (g) {
+    const primaryPt = g.patients.find(q => q.conf === 'primary') || g.patients[0];
+    let tick = 0;
     pool.filter(p=>drwSel.has(p.id)).forEach(p=>{
       g.patients.push({
-        id:'a'+Date.now()+p.id, loc:p.loc, patId:p.patId,
+        id:'a'+(Date.now())+(tick++)+p.id, loc:p.loc, patId:p.patId,
         first:p.first, last:p.last, dob:p.dob, gender:p.gender,
-        type:p.type, ssn:p.ssn, mobile:p.mobile, email:p.email, conf:87.5
+        type:p.type, ssn:p.ssn, mobile:p.mobile, email:p.email,
+        conf: computePatientMatchConfidence(primaryPt, p)
       });
     });
     const el = document.getElementById('g-'+addGid);
@@ -1724,6 +1805,186 @@ function doAddFromDrawer() {
   }
   closeDrawer();
   toast(`${drwSel.size} patient(s) added to group`, 'ok');
+}
+
+// ── CREATE GROUP (page-level, ungrouped patients only) ─────────
+function getGroupedPatIds() {
+  const ids = new Set();
+  [...pending, ...validated].forEach(g => {
+    g.patients.forEach(p => ids.add(String(p.patId)));
+  });
+  return ids;
+}
+
+function getUngroupedPoolPatients() {
+  const inGroup = getGroupedPatIds();
+  const seen = new Set();
+  const out = [];
+  for (const p of pool) {
+    const pid = String(p.patId);
+    if (inGroup.has(pid)) continue;
+    if (seen.has(pid)) continue;
+    seen.add(pid);
+    out.push(p);
+  }
+  return out;
+}
+
+function openCreateGroupDrawer() {
+  closeDrawer();
+  closeCust();
+  cgSel = new Set();
+  cgFilters = {};
+  cgBaseList = getUngroupedPoolPatients();
+  cgVisible = cgBaseList.map(p => p.id);
+  document.querySelectorAll('#createGroupDrawer .dcol-search input').forEach(i => { i.value = ''; });
+  document.getElementById('cgChips').innerHTML = '';
+  const sa = document.getElementById('cgSelAll');
+  if (sa) sa.checked = false;
+  renderCgTable();
+  updateCgUI();
+  document.getElementById('createGroupDrawer').classList.add('open');
+}
+
+function closeCreateGroupDrawer() {
+  document.getElementById('createGroupDrawer').classList.remove('open');
+  cgSel = new Set();
+  cgFilters = {};
+  cgBaseList = [];
+  cgVisible = [];
+}
+
+function renderCgTable() {
+  const vis = cgBaseList.filter(p => cgVisible.includes(p.id));
+  const dot = t => t==='Ortho'?'dot-o':t==='Perio'?'dot-p':'dot-g';
+  let rows = vis.map(p => `
+    <tr class="${cgSel.has(p.id)?'sel':''}" onclick="toggleCgRow('${p.id}',event)">
+      <td>
+        <label class="cfc-field-check" onclick="event.stopPropagation()">
+          <input class="cfc-field-check__input" type="checkbox" ${cgSel.has(p.id)?'checked':''} onchange="onCgCheck('${p.id}',this.checked)"/>
+          <div class="cfc-field-check__body"></div>
+        </label>
+      </td>
+      <td class="dt-link">${p.first}</td>
+      <td class="dt-link">${p.last}</td>
+      <td>${p.loc}</td>
+      <td>${p.patId}</td>
+      <td>${p.dob}</td>
+      <td>${p.gender}</td>
+      <td><span class="type-cell"><span class="dot ${dot(p.type)}"></span>${p.type}</span></td>
+      <td class="sensitive">${p.ssn}</td>
+      <td>${p.mobile}</td>
+      <td class="sensitive">${p.email}</td>
+    </tr>`).join('');
+  if (!rows) {
+    rows = !cgBaseList.length
+      ? `<tr><td colspan="11" style="text-align:center;padding:28px;color:#94a3b8">All patients are already in a merge group.</td></tr>`
+      : `<tr><td colspan="11" style="text-align:center;padding:28px;color:#94a3b8">No patients match the filters.</td></tr>`;
+  }
+  document.getElementById('cgTbody').innerHTML = rows;
+}
+
+function toggleCgRow(id, e) {
+  if (e.target.tagName==='INPUT' || e.target.tagName==='LABEL' || e.target.classList.contains('cfc-field-check__body')) return;
+  cgSel.has(id) ? cgSel.delete(id) : cgSel.add(id);
+  renderCgTable();
+  updateCgUI();
+}
+
+function onCgCheck(id, checked) {
+  checked ? cgSel.add(id) : cgSel.delete(id);
+  renderCgTable();
+  updateCgUI();
+}
+
+function toggleCgSelAll(cb) {
+  cgVisible.forEach(id => cb.checked ? cgSel.add(id) : cgSel.delete(id));
+  renderCgTable();
+  updateCgUI();
+}
+
+function updateCgUI() {
+  document.getElementById('cgSelCnt').textContent = cgSel.size;
+  document.getElementById('cgCnt').textContent = `| ${cgVisible.length}`;
+  const sa = document.getElementById('cgSelAll');
+  if (!sa) return;
+  if (!cgVisible.length) {
+    sa.checked = false;
+    sa.indeterminate = false;
+  } else {
+    const n = cgVisible.filter(id => cgSel.has(id)).length;
+    sa.checked = n === cgVisible.length;
+    sa.indeterminate = n > 0 && n < cgVisible.length;
+  }
+}
+
+function cgFilter(inp) {
+  const col = inp.dataset.col;
+  const val = inp.value.trim();
+  val ? cgFilters[col] = val.toLowerCase() : delete cgFilters[col];
+  cgVisible = cgBaseList.filter(p =>
+    Object.entries(cgFilters).every(([k, v]) => String(p[k] || '').toLowerCase().includes(v))
+  ).map(p => p.id);
+  cgSel = new Set([...cgSel].filter(id => cgVisible.includes(id)));
+  renderCgTable();
+  updateCgUI();
+  renderCgChips();
+}
+
+function renderCgChips() {
+  document.getElementById('cgChips').innerHTML = Object.entries(cgFilters).map(([col, val]) => `
+    <span class="chip">${val}<button type="button" class="chip-x" onclick="removeCgChip('${col}')">✕</button></span>`).join('');
+}
+
+function removeCgChip(col) {
+  delete cgFilters[col];
+  const inp = document.querySelector(`#createGroupDrawer .dcol-search input[data-col="${col}"]`);
+  if (inp) inp.value = '';
+  cgVisible = cgBaseList.filter(p =>
+    Object.entries(cgFilters).every(([k, v]) => String(p[k] || '').toLowerCase().includes(v))
+  ).map(p => p.id);
+  cgSel = new Set([...cgSel].filter(id => cgVisible.includes(id)));
+  renderCgTable();
+  updateCgUI();
+  renderCgChips();
+}
+
+function focusPendingTab() {
+  curTab = 'pending';
+  document.querySelectorAll('.page-hdr .cfc-tab__item').forEach((t, i) => t.classList.toggle('is-active', i === 0));
+  render();
+}
+
+function doCreateGroupFromDrawer() {
+  if (cgSel.size < 2) {
+    toast('Select at least two patients to create a merge group', 'info');
+    return;
+  }
+  const bySelOrder = [...cgSel].map(id => cgBaseList.find(p => p.id === id)).filter(Boolean);
+  const ts = Date.now();
+  const gid = `g_${ts}`;
+  const primarySrc = bySelOrder[0];
+  const patients = bySelOrder.map((p, i) => ({
+    id: `np${ts}_${i}_${p.id}`,
+    loc: p.loc,
+    patId: p.patId,
+    first: p.first,
+    last: p.last,
+    dob: p.dob,
+    gender: p.gender,
+    type: p.type,
+    ssn: p.ssn,
+    mobile: p.mobile,
+    email: p.email,
+    conf: i === 0 ? 'primary' : computePatientMatchConfidence(primarySrc, p)
+  }));
+  const primary = patients[0];
+  pending.unshift({ id: gid, name: `${primary.first} ${primary.last}`, patients });
+  pCount += 1;
+  document.getElementById('pendingPill').textContent = pCount;
+  closeCreateGroupDrawer();
+  focusPendingTab();
+  toast(`Merge group created with ${patients.length} patient(s)`, 'ok');
 }
 
 // ── CUSTOMISE DRAWER ───────────────────────────────────────────
@@ -1768,9 +2029,9 @@ document.querySelectorAll('.overlay').forEach(o => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   document.querySelectorAll('.overlay.open,.drw-overlay.open,.cust-overlay.open').forEach(o=>o.classList.remove('open'));
-  // (group list is inline — nothing to close)
-  if (document.getElementById('addDrawer').classList.contains('open')) closeDrawer();
-  if (document.getElementById('custOverlay').classList.contains('open')) closeCust();
+  closeDrawer();
+  closeCreateGroupDrawer();
+  closeCust();
   if (verifyToggleEl && !document.getElementById('verifyOverlay').classList.contains('open')) {
     verifyToggleEl.checked = false; verifyToggleEl = null;
   }
