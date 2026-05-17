@@ -234,12 +234,12 @@ thead th{
 }
 thead th:first-child{padding-left:14px;}
 thead th:last-child{padding-right:14px;text-align:center;}
-/* Merge Confidence column spacing */
-thead th:nth-child(11){padding-left:14px;padding-right:14px;}
+/* Merge Confidence column (after select column) */
+thead th:nth-child(12){padding-left:14px;padding-right:14px;}
 tbody td{padding:8px 10px;border-bottom:1px solid var(--g10);color:var(--g80);vertical-align:middle;}
 tbody td:first-child{padding-left:14px;}
 tbody td:last-child{padding-right:14px;text-align:center;}
-tbody td:nth-child(11){padding-left:14px;padding-right:14px;}
+tbody td:nth-child(12){padding-left:14px;padding-right:14px;}
 tbody tr:last-child td{border-bottom:none;}
 tbody tr:hover td{background:var(--g05);}
 .merge-badge{padding-left:10px;padding-right:10px;}
@@ -254,8 +254,25 @@ tbody tr:hover td{background:var(--g05);}
 .type-cell{display:inline-flex;align-items:center;gap:4px;}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
 .dot-o{background:var(--p80);}
-.dot-p{background:#7c3aed;}
 .dot-g{background:var(--g60);}
+
+
+.pg-sel-col{width:44px;min-width:44px;padding-left:10px!important;padding-right:6px!important;text-align:center;vertical-align:middle;}
+.pg-sel-cell{text-align:center;vertical-align:middle;width:44px;min-width:44px;}
+.pg-sel-cell .cfc-field-check{display:inline-flex;margin:0;cursor:pointer;}
+.pg-sel-col .cfc-field-check{display:inline-flex;margin:0;cursor:pointer;}
+tbody tr.pg-row-selected td{background:var(--p10);}
+tbody tr.pg-row-selected:hover td{background:var(--p10);}
+.pg-bulk-hint{
+  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:var(--text-base);color:var(--g60);margin-right:6px;
+}
+.pg-bulk-hint span{font-weight:600;color:var(--p100);}
+.pg-bulk-hint button{
+  background:none;border:none;padding:0;cursor:pointer;
+  font-size:var(--text-base);font-weight:600;color:var(--p80);font-family:var(--font);
+}
+.pg-bulk-hint button:hover{text-decoration:underline;}
 
 /* confidence badges */
 /* old badge classes removed — using cfc-tag instead */
@@ -498,7 +515,7 @@ button.cfc-button svg{flex-shrink:0;}
 
 /* ── ENHANCED UNLINK / REASSIGN MODAL ───────────────────────── */
 .unlink-modal {
-  width: min(940px, calc(100vw - 32px));
+  width: min(1100px, calc(100vw - 32px));
   height: min(92vh, 760px);
   max-height: 92vh;
   display: flex;
@@ -534,7 +551,20 @@ button.cfc-button svg{flex-shrink:0;}
   margin: 0;
 }
 
-/* patient identity card */
+
+.unlink-summary{
+  font-size:var(--text-base);color:var(--g100);line-height:1.5;margin:0;
+}
+.unlink-summary strong{font-weight:700;}
+.unlink-tbl-wrap{
+  flex:1;min-height:0;overflow:auto;
+  border:1px solid var(--g20);border-radius:var(--r-sm);
+  background:var(--g00);
+}
+.unlink-modal .mm{background:#fff7ed!important;}
+.unlink-grp-cell{font-weight:600;color:var(--g80);}
+
+/* patient identity card (legacy) */
 .pt-card{
   display:flex;align-items:flex-start;gap:12px;
   background:var(--g05);border:1px solid var(--g20);border-radius:var(--r-sm);
@@ -791,7 +821,7 @@ button.cfc-button svg{flex-shrink:0;}
   <div class="modal unlink-modal">
 
     <!-- Header -->
-    <div class="modal-head">
+    <div class="modal-head" id="unlinkModalHead">
       Unlink Patient
       <button class="modal-close" onclick="closeUnlinkModal()">✕</button>
     </div>
@@ -799,25 +829,28 @@ button.cfc-button svg{flex-shrink:0;}
     <!-- Body -->
     <div class="modal-body">
 
-      <!-- Description -->
-      <p class="unlink-desc">
-        What would you like to do with this patient after unlinking from the current merge group?
+      <p class="unlink-summary" id="unlinkSummary"><strong>1 patient(s) selected in 1 group</strong></p>
+      <p class="unlink-desc" id="unlinkModalDesc">
+        What would you like to do with the selected patient(s) after unlinking from their merge group(s)?
       </p>
 
-      <!-- Patient identity card -->
-      <div class="pt-card">
-        <div class="pt-card-icon" id="unlinkPtInitials">JS</div>
-        <div class="pt-card-info">
-          <div class="pt-card-name" id="unlinkPtName">John Samuel</div>
-          <div class="pt-card-meta" id="unlinkPtMeta">
-            <span id="unlinkPtId">ID: 1453463</span>
-            <span style="margin:0 5px;color:#cbd5e1">·</span>
-            <span id="unlinkPtLoc">Rolla</span>
-          </div>
-          <div class="pt-fields" id="unlinkPtFields">
-            <!-- populated by JS -->
-          </div>
-        </div>
+      <div class="unlink-tbl-wrap tbl-wrap">
+        <table class="unlink-tbl">
+          <thead><tr>
+            <th>Merge Group<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Location Name<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Patient ID<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>First Name<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Last Name<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>DOB<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Gender<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Type<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>SSN<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Mobile<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+            <th>Email ID<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
+          </tr></thead>
+          <tbody id="unlinkTblBody"></tbody>
+        </table>
       </div>
 
       <!-- Options -->
@@ -834,7 +867,7 @@ button.cfc-button svg{flex-shrink:0;}
               Keep as Active Patient
               <span class="cfc-tag cfc-tag--fill cfc-tag--turquoise">Default</span>
             </div>
-            <div class="opt-desc">Remove from the current merge group and move back to the active patient list.</div>
+            <div class="opt-desc" id="unlinkOpt1Desc">Remove from the current merge group and move back to the active patient list.</div>
           </div>
         </div>
 
@@ -846,7 +879,7 @@ button.cfc-button svg{flex-shrink:0;}
           </label>
           <div class="opt-body">
             <div class="opt-label">Create New Merge Group</div>
-            <div class="opt-desc">Create a new merge review group with this patient as the primary patient.</div>
+            <div class="opt-desc" id="unlinkOpt2Desc">Create a new merge review group with this patient as the primary patient.</div>
           </div>
         </div>
 
@@ -858,7 +891,7 @@ button.cfc-button svg{flex-shrink:0;}
           </label>
           <div class="opt-body">
             <div class="opt-label">Move to Existing Merge Group</div>
-            <div class="opt-desc">Move this patient into another existing duplicate review group.</div>
+            <div class="opt-desc" id="unlinkOpt3Desc">Move this patient into another existing duplicate review group.</div>
           </div>
         </div>
 
@@ -1109,9 +1142,9 @@ const pending = [
   {
     id:'g3', name:'Michael Torres',
     patients:[
-      {id:'p7',loc:'Pine Ridge',       patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'Perio',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:'primary'},
-      {id:'p8',loc:'Northgate Dental', patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'Perio',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:100},
-      {id:'p9',loc:'Northgate Dental', patId:'5543219',first:'Mike',   last:'Torres',dob:'03/22/1985',gender:'Male',type:'Perio',ssn:'4567890123',mobile:'512 334-9900',email:'mike.t@email.com',     conf:75},
+      {id:'p7',loc:'Pine Ridge',       patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:'primary'},
+      {id:'p8',loc:'Northgate Dental', patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:100},
+      {id:'p9',loc:'Northgate Dental', patId:'5543219',first:'Mike',   last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',ssn:'4567890123',mobile:'512 334-9900',email:'mike.t@email.com',     conf:75},
     ]
   },
 ];
@@ -1139,11 +1172,11 @@ const pool = [
   {id:'pp11',first:'John',   last:'Samuel',  loc:'Orlando',        patId:'1453473',dob:'01/01/1994',gender:'Female',type:'Ortho',  ssn:'1233242362',mobile:'9495222060',email:'wade.wilson@example.com'},
   {id:'pp12',first:'John',   last:'Samuel',  loc:'Las Vegas',      patId:'1453474',dob:'12/31/1990',gender:'Male',  type:'General',ssn:'1233242363',mobile:'9495222061',email:'harry.potter@example.com'},
   {id:'pp13',first:'John',   last:'Samuel',  loc:'Boston',         patId:'1453471',dob:'10/03/1989',gender:'Female',type:'Ortho',  ssn:'1233242360',mobile:'9495222058',email:'natasha.romanoff@example.com'},
-  {id:'pp14',first:'Emily',  last:'Johnson', loc:'Rolla',          patId:'2201001',dob:'03/11/1987',gender:'Female',type:'Perio',  ssn:'5556667770',mobile:'8165559900',email:'emily.j@example.com'},
+  {id:'pp14',first:'Emily',  last:'Johnson', loc:'Rolla',          patId:'2201001',dob:'03/11/1987',gender:'Female',type:'General',  ssn:'5556667770',mobile:'8165559900',email:'emily.j@example.com'},
   {id:'pp15',first:'Carlos', last:'Rivera',  loc:'Denver',         patId:'3312200',dob:'07/04/1979',gender:'Male',  type:'Ortho',  ssn:'4443332221',mobile:'7195559900',email:'c.rivera@example.com'},
   {id:'pp16',first:'Angela', last:'White',   loc:'Nashville',      patId:'4423310',dob:'11/30/1996',gender:'Female',type:'General',ssn:'6667778880',mobile:'6155559900',email:'angela.w@example.com'},
   {id:'pp17',first:'Kevin',  last:'Hart',    loc:'Charlotte',      patId:'5534420',dob:'02/14/1984',gender:'Male',  type:'Ortho',  ssn:'7778889990',mobile:'7045559900',email:'kevin.h@example.com'},
-  {id:'pp18',first:'Priya',  last:'Patel',   loc:'Tampa',          patId:'6645530',dob:'09/23/2000',gender:'Female',type:'Perio',  ssn:'8889990001',mobile:'8135559900',email:'priya.p@example.com'},
+  {id:'pp18',first:'Priya',  last:'Patel',   loc:'Tampa',          patId:'6645530',dob:'09/23/2000',gender:'Female',type:'General',  ssn:'8889990001',mobile:'8135559900',email:'priya.p@example.com'},
   {id:'pp19',first:'Marcus', last:'Lee',     loc:'Portland',       patId:'7756640',dob:'06/06/1975',gender:'Male',  type:'General',ssn:'9990001110',mobile:'5035559900',email:'marcus.l@example.com'},
   {id:'pp20',first:'Sofia',  last:'Chen',    loc:'Minneapolis',    patId:'8867750',dob:'04/18/1999',gender:'Female',type:'Ortho',  ssn:'1112223330',mobile:'6125559900',email:'sofia.c@example.com'},
 ];
@@ -1155,6 +1188,7 @@ let unlinkTarget = null;
 let verifyGid = null, verifyToggleEl = null;
 let addGid = null;
 let drwFilters = {}, drwSel = new Set(), drwVisible = pool.map(p=>p.id);
+let groupRowSel = {};
 let cgBaseList = [], cgSel = new Set(), cgFilters = {}, cgVisible = [];
 
 // ── RENDER ─────────────────────────────────────────────────────
@@ -1166,17 +1200,112 @@ function render() {
     return;
   }
   el.innerHTML = gs.map(renderGroup).join('');
+  gs.forEach(g => syncGroupSelectAllState(g.id));
 }
+
+
+function typeDotClass(type) {
+  return type === 'Ortho' ? 'dot-o' : 'dot-g';
+}
+
+function findGroupById(gid) {
+  return [...pending, ...validated].find(x => x.id === gid);
+}
+
+function pruneGroupRowSel(gid) {
+  const g = findGroupById(gid);
+  if (!g) { delete groupRowSel[gid]; return; }
+  const s = groupRowSel[gid];
+  if (!s) return;
+  const valid = new Set(g.patients.map(p => p.id));
+  for (const pid of [...s]) if (!valid.has(pid)) s.delete(pid);
+  if (!s.size) delete groupRowSel[gid];
+}
+
+function syncGroupSelectAllState(gid) {
+  const g = findGroupById(gid);
+  const cb = document.getElementById('sa-' + gid);
+  if (!cb) return;
+  if (!g) { cb.checked = false; cb.indeterminate = false; return; }
+  const selectable = g.patients.filter(p => p.conf !== 'primary');
+  const s = groupRowSel[gid];
+  if (!selectable.length) { cb.checked = false; cb.indeterminate = false; return; }
+  const n = selectable.filter(p => s && s.has(p.id)).length;
+  cb.checked = n === selectable.length && n > 0;
+  cb.indeterminate = n > 0 && n < selectable.length;
+}
+
+function refreshGroupCard(gid) {
+  pruneGroupRowSel(gid);
+  const g = findGroupById(gid);
+  const el = document.getElementById('g-' + gid);
+  if (!g) { if (el) el.remove(); return; }
+  if (el) el.outerHTML = renderGroup(g);
+  syncGroupSelectAllState(gid);
+}
+
+function syncAllGroupCards() {
+  const gs = curTab === 'pending' ? pending : validated;
+  gs.forEach(g => {
+    if (document.getElementById('g-' + g.id)) refreshGroupCard(g.id);
+  });
+}
+
+function toggleGroupRowSel(gid, pid, checked) {
+  if (!groupRowSel[gid]) groupRowSel[gid] = new Set();
+  checked ? groupRowSel[gid].add(pid) : groupRowSel[gid].delete(pid);
+  if (!groupRowSel[gid].size) delete groupRowSel[gid];
+  syncAllGroupCards();
+}
+
+function toggleSelectAllInGroup(gid, checked) {
+  const g = findGroupById(gid);
+  if (!g) return;
+  if (!groupRowSel[gid]) groupRowSel[gid] = new Set();
+  g.patients.filter(p => p.conf !== 'primary').forEach(p => {
+    if (checked) groupRowSel[gid].add(p.id);
+    else groupRowSel[gid].delete(p.id);
+  });
+  if (!groupRowSel[gid].size) delete groupRowSel[gid];
+  syncAllGroupCards();
+}
+
+function clearGroupBulkSel(gid) {
+  delete groupRowSel[gid];
+  syncAllGroupCards();
+}
+
+function clearAllGroupSelections() {
+  groupRowSel = {};
+  render();
+}
+
+function getCrossGroupSelectionPayload() {
+  const gs = curTab === 'pending' ? pending : validated;
+  const groups = gs
+    .filter(g => groupRowSel[g.id]?.size)
+    .map(g => ({ gid: g.id, gname: g.name, patientIds: [...groupRowSel[g.id]] }));
+  const totalPatients = groups.reduce((s, g) => s + g.patientIds.length, 0);
+  return { groups, totalPatients, groupCount: groups.length };
+}
+
 
 function renderGroup(g) {
   const isVal = curTab === 'validated';
+  const bulkN = groupRowSel[g.id]?.size || 0;
+  const cross = getCrossGroupSelectionPayload();
+  const selLabel = cross.groupCount > 1 && bulkN
+    ? `${cross.totalPatients} selected in ${cross.groupCount} groups`
+    : bulkN ? `${bulkN} selected` : '';
+  const showBulkActions = cross.totalPatients > 0 && bulkN > 0;
   return `
   <div class="cfc-card pg-card" id="g-${g.id}">
     <div class="cfc-card__header pg-header">
       <div class="cfc-card__header-left">
         <div class="pg-name">${g.name} <span class="cfc-badge cfc-badge--counter-quantity">${g.patients.length}</span></div>
       </div>
-      <div class="cfc-card__header-right">
+      <div class="cfc-card__header-right" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;justify-content:flex-end;">
+        ${showBulkActions ? `<div class="pg-bulk-hint"><span>${selLabel}</span><button type="button" onclick="openBulkUnlinkModal('${g.id}')">Remove selected</button><button type="button" onclick="${cross.groupCount > 1 ? 'clearAllGroupSelections' : `clearGroupBulkSel('${g.id}')`}()">Clear${cross.groupCount > 1 ? ' all' : ''}</button></div>` : ''}
         <button class="cfc-button cfc-button--secondary" onclick="openDrawer('${g.id}')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Patient Lookup
@@ -1186,6 +1315,12 @@ function renderGroup(g) {
     <div class="tbl-wrap">
       <table>
         <thead><tr>
+          <th class="pg-sel-col" title="Select rows (primary excluded)">
+            <label class="cfc-field-check" onclick="event.stopPropagation()">
+              <input class="cfc-field-check__input" type="checkbox" id="sa-${g.id}" onchange="toggleSelectAllInGroup('${g.id}',this.checked)" />
+              <div class="cfc-field-check__body"></div>
+            </label>
+          </th>
           ${['Location Name','Patient ID','First Name','Last Name','DOB','Gender','Type','SSN','Mobile','Email ID','Merge Confidence'].map(c=>`
           <th>${c}
             <div class="col-search">
@@ -1253,14 +1388,24 @@ function renderRow(g, p) {
   const isPrimary = p.conf === 'primary';
   const primary = g.patients.find(q => q.conf === 'primary');
   const mm = (v, f) => (!isPrimary && primary && String(primary[f]) !== String(v)) ? ' mm' : '';
-  const dot = p.type==='Ortho'?'dot-o':p.type==='Perio'?'dot-p':'dot-g';
+  const dot = typeDotClass(p.type);
   const badge = isPrimary
     ? `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">PRIMARY</span>`
     : typeof p.conf === 'number'
       ? mergeConfidenceBadge(p.conf)
       : `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">${p.conf}%</span>`;
 
-  return `<tr id="r-${p.id}">
+  const rowSel = groupRowSel[g.id]?.has(p.id);
+  return `<tr id="r-${p.id}" class="${rowSel ? 'pg-row-selected' : ''}">
+    <td class="pg-sel-cell" onclick="event.stopPropagation()">
+      <label class="cfc-field-check" title="${isPrimary ? 'Primary row cannot be selected' : 'Select row'}">
+        <input class="cfc-field-check__input" type="checkbox"
+          ${isPrimary ? 'disabled' : ''}
+          ${rowSel ? 'checked' : ''}
+          onchange="toggleGroupRowSel('${g.id}','${p.id}',this.checked)" />
+        <div class="cfc-field-check__body"></div>
+      </label>
+    </td>
     <td><a class="loc-link" href="#" onclick="return false">${p.loc}</a></td>
     <td class="${mm(p.patId,'patId')}">${p.patId}</td>
     <td class="${mm(p.first,'first')}">${p.first}</td>
@@ -1297,6 +1442,7 @@ function filterTbl(inp, gid) {
 // ── TAB ────────────────────────────────────────────────────────
 function switchTab(tab, el) {
   curTab = tab;
+  groupRowSel = {};
   document.querySelectorAll('.cfc-tab__item').forEach(t=>t.classList.remove('is-active'));
   el.classList.add('is-active');
   render();
@@ -1317,94 +1463,272 @@ function setPrimary(gid, pid) {
     if (p.id===pid) { p.conf='primary'; }
     else if (p.conf==='primary') { p.conf=100; }
   });
-  document.getElementById('g-'+gid).outerHTML = renderGroup(g);
+  refreshGroupCard(gid);
   toast('Primary patient updated','ok');
 }
 
 // ── ENHANCED UNLINK / REASSIGN ─────────────────────────────────
 let unlinkOpt = 1;           // active option (1 | 2 | 3)
 let selectedTargetGid = null; // chosen target group id for option 3
+let unlinkBulkPatients = null; // { groups: [{gid,gname,patientIds}], rows }
 
-function openUnlink(pid, name, patId, loc, gid) {
-  unlinkTarget = { pid, patId, name, loc, gid };
 
-  // Resolve full patient object for detail chips
-  const allGroups = [...pending, ...validated];
-  const grp = allGroups.find(g => g.id === gid);
-  const ptObj = grp?.patients.find(p => p.id === pid);
+function getUnlinkBulkGroups() {
+  if (unlinkBulkPatients?.groups?.length) return unlinkBulkPatients.groups;
+  return [];
+}
 
-  // Patient card — name & meta
-  const initials = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  document.getElementById('unlinkPtInitials').textContent  = initials;
-  document.getElementById('unlinkPtName').textContent      = name;
-  document.getElementById('unlinkPtId').textContent        = `ID: ${patId}`;
-  document.getElementById('unlinkPtLoc').textContent       = loc;
+function getUnlinkSourceGids() {
+  return new Set(getUnlinkBulkGroups().map(g => g.gid));
+}
 
-  // Detail field grid
-  const dotCls = ptObj?.type==='Ortho'?'dot-o':ptObj?.type==='Perio'?'dot-p':'dot-g';
-  const ssnFmt = ptObj?.ssn ? ptObj.ssn.replace(/(\d{3})(\d{2})(\d{4})/,'$1-$2-$3') : '—';
-  document.getElementById('unlinkPtFields').innerHTML = `
-    <div class="pt-field">
-      <span class="pt-field-label">Date of Birth</span>
-      <span class="pt-field-val">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        ${ptObj?.dob || '—'}
-      </span>
-    </div>
-    <div class="pt-field">
-      <span class="pt-field-label">Gender</span>
-      <span class="pt-field-val">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0112 0v2"/></svg>
-        ${ptObj?.gender || '—'}
-      </span>
-    </div>
-    <div class="pt-field">
-      <span class="pt-field-label">SSN</span>
-      <span class="pt-field-val">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        ${ssnFmt}
-      </span>
-    </div>
-    <div class="pt-field">
-      <span class="pt-field-label">Mobile</span>
-      <span class="pt-field-val">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        ${ptObj?.mobile || '—'}
-      </span>
-    </div>
-    <div class="pt-field">
-      <span class="pt-field-label">Email</span>
-      <span class="pt-field-val">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        ${ptObj?.email || '—'}
-      </span>
-    </div>
-    <div class="pt-field">
-      <span class="pt-field-label">Type / Role</span>
-      <span class="pt-field-val" style="gap:6px;">
-        <span class="dot ${dotCls}" style="width:8px;height:8px;flex-shrink:0;"></span>
-        ${ptObj?.type || '—'}
-      </span>
-    </div>
-  `;
+function buildUnlinkRowsFromPayload(payload) {
+  const rows = [];
+  for (const { gid, gname, patientIds } of payload.groups) {
+    const g = findGroupById(gid);
+    for (const id of patientIds) {
+      const patient = g?.patients.find(p => p.id === id);
+      if (patient) rows.push({ gid, gname, patient });
+    }
+  }
+  return rows;
+}
 
-  // Reset state
+function getUnlinkModalPatients() {
+  if (unlinkBulkPatients?.rows?.length) return unlinkBulkPatients.rows.map(r => r.patient);
+  if (unlinkTarget) {
+    const g = findGroupById(unlinkTarget.gid);
+    const p = g?.patients.find(x => x.id === unlinkTarget.pid);
+    return p ? [p] : [];
+  }
+  return [];
+}
+
+function renderUnlinkModalRow(gid, p, gname) {
+  const g = findGroupById(gid);
+  const primary = g?.patients.find(q => q.conf === 'primary');
+  const mm = (f) => {
+    if (!primary || p.conf === 'primary') return '';
+    return String(primary[f] ?? '') !== String(p[f] ?? '') ? ' mm' : '';
+  };
+  const dot = typeDotClass(p.type);
+  return `<tr>
+    <td class="unlink-grp-cell">${gname || g?.name || '—'}</td>
+    <td><a class="loc-link" href="#" onclick="return false">${p.loc}</a></td>
+    <td class="${mm('patId')}">${p.patId}</td>
+    <td class="${mm('first')}">${p.first}</td>
+    <td class="${mm('last')}">${p.last}</td>
+    <td class="${mm('dob')}">${p.dob}</td>
+    <td class="${mm('gender')}">${p.gender}</td>
+    <td><span class="type-cell"><span class="dot ${dot}"></span>${p.type}</span></td>
+    <td class="sensitive${mm('ssn')}">${p.ssn}</td>
+    <td class="${mm('mobile')}">${p.mobile}</td>
+    <td class="sensitive${mm('email')}">${p.email}</td>
+  </tr>`;
+}
+
+function renderUnlinkModalTableFromRows(rows, payload) {
+  const n = payload?.totalPatients ?? rows.length;
+  const gc = payload?.groupCount ?? 1;
+  const groupLabel = gc === 1 ? '1 group' : `${gc} groups`;
+  document.getElementById('unlinkSummary').innerHTML =
+    `<strong>${n} patient(s) selected in ${groupLabel}</strong>`;
+  document.getElementById('unlinkTblBody').innerHTML = rows.length
+    ? rows.map(({ gid, gname, patient }) => renderUnlinkModalRow(gid, patient, gname)).join('')
+    : `<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--g40);">No patients to display.</td></tr>`;
+  document.querySelectorAll('#unlinkOverlay .col-search input').forEach(i => { i.value = ''; });
+}
+
+function filterUnlinkTbl(inp) {
+  const v = inp.value.toLowerCase();
+  document.querySelectorAll('#unlinkTblBody tr').forEach(r => {
+    r.style.display = r.innerText.toLowerCase().includes(v) ? '' : 'none';
+  });
+}
+
+function unlinkModalBulkCount() {
+  if (unlinkBulkPatients?.rows?.length) return unlinkBulkPatients.rows.length;
+  if (unlinkTarget) return 1;
+  return getUnlinkModalPatients().length;
+}
+
+function isUnlinkBulkMode() {
+  return unlinkModalBulkCount() > 1;
+}
+
+function applyUnlinkModalCopy() {
+  const bulk = isUnlinkBulkMode();
+  const n = unlinkModalBulkCount();
+  document.getElementById('unlinkModalHead').textContent = bulk ? `Unlink ${n} patients` : 'Unlink Patient';
+  document.getElementById('unlinkModalDesc').textContent =
+    'What would you like to do with the selected patient(s) after unlinking from their merge group(s)?';
+  document.getElementById('unlinkOpt1Desc').textContent = bulk
+    ? 'Remove all selected patients from their merge groups and move them back to the active patient list.'
+    : 'Remove from the current merge group and move back to the active patient list.';
+  document.getElementById('unlinkOpt2Desc').textContent = bulk
+    ? 'Create one new merge review group containing all selected patients. The first selected becomes primary.'
+    : 'Create a new merge review group with this patient as the primary patient.';
+  document.getElementById('unlinkOpt3Desc').textContent = bulk
+    ? 'Move all selected patients into another existing duplicate review group.'
+    : 'Move this patient into another existing duplicate review group.';
+}
+
+function finishUnlinkModalOpen() {
+  applyUnlinkModalCopy();
   selectedTargetGid = null;
   document.getElementById('groupSearchInput').value = '';
   document.getElementById('selectedGroupBanner').classList.remove('visible');
   clearFieldError();
   renderGroupList('');
-
-  // Reset to default option
   selectUnlinkOpt(1, true);
-
   openOverlay('unlinkOverlay');
+}
+
+function openBulkUnlinkModal(_triggerGid) {
+  const payload = getCrossGroupSelectionPayload();
+  if (!payload.totalPatients) {
+    toast('Select at least one patient row', 'info');
+    return;
+  }
+  unlinkTarget = null;
+  const rows = buildUnlinkRowsFromPayload(payload);
+  if (!rows.length) {
+    toast('Could not resolve selected patients', 'warn');
+    return;
+  }
+  unlinkBulkPatients = { groups: payload.groups, rows };
+  renderUnlinkModalTableFromRows(rows, payload);
+  finishUnlinkModalOpen();
+}
+
+function doBulkUnlink() {
+  const bulkGroups = getUnlinkBulkGroups();
+  if (!bulkGroups.length) return;
+  if (unlinkOpt === 3 && !selectedTargetGid) {
+    showFieldError('Please select a merge group');
+    return;
+  }
+
+  const gs = curTab === 'pending' ? pending : validated;
+  const allRemoved = [];
+  const perGroupRemoved = [];
+
+  for (const { gid, patientIds } of bulkGroups) {
+    const src = gs.find(x => x.id === gid);
+    if (!src) continue;
+    const toRemove = patientIds.map(id => src.patients.find(p => p.id === id)).filter(Boolean);
+    if (!toRemove.length) continue;
+
+    if (unlinkOpt === 3) {
+      const allGs = [...pending, ...validated];
+      const target = allGs.find(g => g.id === selectedTargetGid);
+      if (!target) return;
+      for (const patient of toRemove) {
+        if (target.patients.some(p => String(p.patId) === String(patient.patId))) {
+          toast(`Cannot move: Patient ID ${patient.patId} already exists in the target group.`, 'warn');
+          return;
+        }
+      }
+    }
+
+    const removed = [];
+    for (const id of patientIds) {
+      const idx = src.patients.findIndex(p => p.id === id);
+      if (idx !== -1) removed.push(src.patients.splice(idx, 1)[0]);
+    }
+    if (!src.patients.some(p => p.conf === 'primary') && src.patients.length > 0) {
+      src.patients[0].conf = 'primary';
+    }
+    perGroupRemoved.push({ gid, removed, src });
+    allRemoved.push(...removed);
+  }
+
+  if (!allRemoved.length) {
+    closeUnlinkModal();
+    return;
+  }
+
+  let successMsg = '';
+
+  if (unlinkOpt === 1) {
+    successMsg = `${allRemoved.length} patient(s) moved to active patient list`;
+  } else if (unlinkOpt === 2) {
+    const primary = allRemoved[0];
+    allRemoved.forEach((p, i) => {
+      if (i === 0) p.conf = 'primary';
+      else p.conf = computePatientMatchConfidence(primary, p);
+    });
+    const newGroup = {
+      id: 'ng-' + Date.now(),
+      name: `${primary.first} ${primary.last}`,
+      patients: allRemoved
+    };
+    pending.unshift(newGroup);
+    pCount++;
+    document.getElementById('pendingPill').textContent = pCount;
+    successMsg = `New merge group created with ${allRemoved.length} patient(s)`;
+  } else if (unlinkOpt === 3) {
+    const allGs = [...pending, ...validated];
+    const target = allGs.find(g => g.id === selectedTargetGid);
+    const tgtPrimary = target.patients.find(q => q.conf === 'primary') || target.patients[0];
+    allRemoved.forEach(p => {
+      p.conf = computePatientMatchConfidence(tgtPrimary, p);
+      target.patients.push(p);
+    });
+    const targetEl = document.getElementById('g-' + selectedTargetGid);
+    if (targetEl) {
+      pruneGroupRowSel(selectedTargetGid);
+      targetEl.outerHTML = renderGroup(target);
+      syncGroupSelectAllState(selectedTargetGid);
+    }
+    successMsg = `${allRemoved.length} patient(s) moved to selected merge group`;
+  }
+
+  for (const { gid, src } of perGroupRemoved) {
+    delete groupRowSel[gid];
+    const srcEl = document.getElementById('g-' + gid);
+    if (srcEl) {
+      if (src.patients.length) {
+        pruneGroupRowSel(gid);
+        srcEl.outerHTML = renderGroup(src);
+        syncGroupSelectAllState(gid);
+      } else {
+        srcEl.remove();
+      }
+    }
+  }
+
+  closeUnlinkModal();
+  toast(successMsg, 'ok');
+  selectedTargetGid = null;
+  unlinkOpt = 1;
+  syncAllGroupCards();
+}
+
+
+function openUnlink(pid, name, patId, loc, gid) {
+  const cross = getCrossGroupSelectionPayload();
+  if (cross.totalPatients > 1 || cross.groupCount > 1) {
+    openBulkUnlinkModal(gid);
+    return;
+  }
+  unlinkBulkPatients = null;
+  unlinkTarget = { pid, patId, name, loc, gid };
+
+  const ptObj = findGroupById(gid)?.patients.find(p => p.id === pid);
+  if (!ptObj) return;
+
+  const g = findGroupById(gid);
+  const rows = [{ gid, gname: g?.name, patient: ptObj }];
+  renderUnlinkModalTableFromRows(rows, { totalPatients: 1, groupCount: 1 });
+  finishUnlinkModalOpen();
 }
 
 function closeUnlinkModal() {
   closeOverlay('unlinkOverlay');
   unlinkOpt = 1;
   selectedTargetGid = null;
+  unlinkBulkPatients = null;
 }
 
 function selectUnlinkOpt(n, silent) {
@@ -1422,7 +1746,11 @@ function selectUnlinkOpt(n, silent) {
   document.getElementById('moveSection').classList.toggle('visible', n===3);
 
   // Dynamic confirm button label
-  const labels = {1:'Make Active', 2:'Create Group', 3:'Move Patient'};
+  const bulk = isUnlinkBulkMode();
+  const bulkCnt = unlinkModalBulkCount();
+  const labels = bulk
+    ? { 1: `Make ${bulkCnt} active`, 2: 'Create group', 3: `Move ${bulkCnt} patients` }
+    : { 1: 'Make Active', 2: 'Create Group', 3: 'Move Patient' };
   document.getElementById('unlinkConfirmBtn').textContent = labels[n];
 
   // Clear validation state when switching away from option 3
@@ -1444,7 +1772,11 @@ function renderGroupList(q) {
   } else {
     // Filter all groups by search
     items = allGroups
-      .filter(g => g.id !== unlinkTarget?.gid)
+      .filter(g => {
+        if (g.id === unlinkTarget?.gid) return false;
+        if (getUnlinkSourceGids().has(g.id)) return false;
+        return true;
+      })
       .map(g => {
         const primary = g.patients.find(p=>p.conf==='primary');
         return { g, primary, score: null };
@@ -1468,7 +1800,7 @@ function renderGroupList(q) {
     if (!primary) return '';
     const pname   = `${primary.first} ${primary.last}`;
     const isSel   = g.id === selectedTargetGid;
-    const dotCls  = primary.type==='Ortho'?'dot-o':primary.type==='Perio'?'dot-p':'dot-g';
+    const dotCls  = typeDotClass(primary.type);
     const ssnFmt  = primary.ssn ? primary.ssn.replace(/(\d{3})(\d{2})(\d{4})/,'$1-$2-$3') : '—';
     const matchBadge = score !== null && score > 0
       ? `<span class="cfc-tag ${score>=85?'cfc-tag--fill cfc-tag--green':score>=70?'cfc-tag--fill cfc-tag--orange':'cfc-tag--fill cfc-tag--red'}">${score}% match</span>`
@@ -1592,6 +1924,10 @@ function clearFieldError() {
 
 // ── Execute reassignment ────────────────────────────────────────
 function doUnlink() {
+  if (unlinkBulkPatients) {
+    doBulkUnlink();
+    return;
+  }
   if (!unlinkTarget) return;
 
   // Validation for option 3
@@ -1662,7 +1998,16 @@ function doUnlink() {
 
   // Re-render source group (or remove if empty)
   const srcEl = document.getElementById('g-' + unlinkTarget.gid);
-  if (srcEl) srcEl.outerHTML = src.patients.length ? renderGroup(src) : '';
+  if (srcEl) {
+    if (src.patients.length) {
+      pruneGroupRowSel(unlinkTarget.gid);
+      srcEl.outerHTML = renderGroup(src);
+      syncGroupSelectAllState(unlinkTarget.gid);
+    } else {
+      delete groupRowSel[unlinkTarget.gid];
+      srcEl.remove();
+    }
+  }
 
   closeUnlinkModal();
   toast(successMsg, 'ok');
@@ -1718,7 +2063,7 @@ function closeDrawer() { document.getElementById('addDrawer').classList.remove('
 
 function renderDrwTable() {
   const vis = pool.filter(p=>drwVisible.includes(p.id));
-  const dot = t => t==='Ortho'?'dot-o':t==='Perio'?'dot-p':'dot-g';
+  const dot = t => typeDotClass(t);
   document.getElementById('drwTbody').innerHTML = vis.map(p=>`
     <tr class="${drwSel.has(p.id)?'sel':''}" onclick="toggleDrwRow('${p.id}',event)">
       <td>
@@ -1856,7 +2201,7 @@ function closeCreateGroupDrawer() {
 
 function renderCgTable() {
   const vis = cgBaseList.filter(p => cgVisible.includes(p.id));
-  const dot = t => t==='Ortho'?'dot-o':t==='Perio'?'dot-p':'dot-g';
+  const dot = t => typeDotClass(t);
   let rows = vis.map(p => `
     <tr class="${cgSel.has(p.id)?'sel':''}" onclick="toggleCgRow('${p.id}',event)">
       <td>
@@ -2032,6 +2377,7 @@ document.addEventListener('keydown', e => {
   closeDrawer();
   closeCreateGroupDrawer();
   closeCust();
+  unlinkBulkPatients = null;
   if (verifyToggleEl && !document.getElementById('verifyOverlay').classList.contains('open')) {
     verifyToggleEl.checked = false; verifyToggleEl = null;
   }
