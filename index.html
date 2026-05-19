@@ -638,10 +638,16 @@ button.cfc-button svg{flex-shrink:0;}
 .unlink-grp-cell{font-weight:600;color:var(--g80);}
 .unlink-tbl .unlink-primary-col,
 .unlink-tbl .unlink-primary-cell{
-  width:72px;min-width:72px;
+  width:72px;min-width:72px;max-width:72px;
   padding:8px 12px!important;text-align:center;white-space:nowrap;vertical-align:middle;
   position:sticky;right:0;z-index:2;
   box-shadow:-6px 0 10px -6px rgba(15,23,42,.08);
+}
+.unlink-tbl:not(.unlink-has-primary-col) .unlink-primary-col,
+.unlink-tbl:not(.unlink-has-primary-col) .unlink-primary-cell{display:none;}
+.unlink-tbl.unlink-has-primary-col:not(.unlink-primary-active) .unlink-primary-col,
+.unlink-tbl.unlink-has-primary-col:not(.unlink-primary-active) .unlink-primary-cell{
+  visibility:hidden;pointer-events:none;box-shadow:none;
 }
 .unlink-tbl thead .unlink-primary-col{background:var(--g05);z-index:3;}
 .unlink-tbl tbody .unlink-primary-cell{background:var(--g00);}
@@ -935,7 +941,7 @@ button.cfc-button svg{flex-shrink:0;}
             <th>SSN<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
             <th>Mobile<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
             <th>Email ID<div class="col-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input placeholder="Search" oninput="filterUnlinkTbl(this)"/></div></th>
-            <th class="unlink-primary-col" id="unlinkPrimaryCol" style="display:none">Primary</th>
+            <th class="unlink-primary-col" id="unlinkPrimaryCol">Primary</th>
           </tr></thead>
           <tbody id="unlinkTblBody"></tbody>
         </table>
@@ -953,7 +959,7 @@ button.cfc-button svg{flex-shrink:0;}
           <div class="opt-body">
             <div class="opt-label">
               Keep as Active Patient
-              <span class="cfc-tag cfc-tag--fill cfc-tag--turquoise">Default</span>
+              <span id="unlinkOpt1Default" class="cfc-tag cfc-tag--fill cfc-tag--turquoise">Default</span>
             </div>
             <div class="opt-desc" id="unlinkOpt1Desc">Remove from the current merge group and move back to the active patient list.</div>
           </div>
@@ -966,7 +972,10 @@ button.cfc-button svg{flex-shrink:0;}
             <div class="cfc-field-check__body"></div>
           </label>
           <div class="opt-body">
-            <div class="opt-label">Create New Merge Group</div>
+            <div class="opt-label">
+              Create New Merge Group
+              <span id="unlinkOpt2Default" class="cfc-tag cfc-tag--fill cfc-tag--turquoise" style="display:none">Default</span>
+            </div>
             <div class="opt-desc" id="unlinkOpt2Desc">Create a new merge review group with this patient as the primary patient.</div>
           </div>
         </div>
@@ -1621,7 +1630,7 @@ function getUnlinkModalPatients() {
   return [];
 }
 
-function renderUnlinkModalRow(gid, p, gname, showPrimary) {
+function renderUnlinkModalRow(gid, p, gname, includePrimaryCol) {
   const g = findGroupById(gid);
   const primary = g?.patients.find(q => q.conf === 'primary');
   const mm = (f) => {
@@ -1629,8 +1638,8 @@ function renderUnlinkModalRow(gid, p, gname, showPrimary) {
     return String(primary[f] ?? '') !== String(p[f] ?? '') ? ' mm' : '';
   };
   const dot = typeDotClass(p.type);
-  const isBulkPrimary = showPrimary && unlinkBulkPrimaryId === p.id;
-  const primaryCell = showPrimary
+  const isBulkPrimary = includePrimaryCol && unlinkBulkPrimaryId === p.id;
+  const primaryCell = includePrimaryCol
     ? `<td class="unlink-primary-cell" onclick="event.stopPropagation()">
         <label class="cfc-field-check unlink-primary-check" title="Set as primary patient">
           <input class="cfc-field-check__input" type="radio" name="unlink-bulk-primary"
@@ -1655,9 +1664,25 @@ function renderUnlinkModalRow(gid, p, gname, showPrimary) {
   </tr>`;
 }
 
-function syncUnlinkPrimaryColumn(show) {
-  const col = document.getElementById('unlinkPrimaryCol');
-  if (col) col.style.display = show ? '' : 'none';
+function shouldShowUnlinkPrimary() {
+  return isUnlinkBulkMode() && unlinkOpt === 2;
+}
+
+/** Toggle primary column visibility without re-rendering the table (prevents layout jump). */
+function syncUnlinkPrimaryColumn() {
+  const tbl = document.querySelector('#unlinkOverlay .unlink-tbl');
+  if (!tbl) return;
+  const bulk = isUnlinkBulkMode();
+  tbl.classList.toggle('unlink-has-primary-col', bulk);
+  tbl.classList.toggle('unlink-primary-active', shouldShowUnlinkPrimary());
+}
+
+function syncUnlinkModalDefaultBadge() {
+  const bulk = isUnlinkBulkMode();
+  const tag1 = document.getElementById('unlinkOpt1Default');
+  const tag2 = document.getElementById('unlinkOpt2Default');
+  if (tag1) tag1.style.display = bulk ? 'none' : '';
+  if (tag2) tag2.style.display = bulk ? '' : 'none';
 }
 
 function setUnlinkBulkPrimary(pid) {
@@ -1675,8 +1700,7 @@ function renderUnlinkModalTableFromRows(rows, payload) {
   const n = payload?.totalPatients ?? rows.length;
   const gc = payload?.groupCount ?? 1;
   const groupLabel = gc === 1 ? '1 group' : `${gc} groups`;
-  const showPrimary = rows.length > 1;
-  if (showPrimary) {
+  if (rows.length > 1) {
     const ids = rows.map(r => r.patient.id);
     if (!unlinkBulkPrimaryId || !ids.includes(unlinkBulkPrimaryId)) {
       unlinkBulkPrimaryId = rows[0].patient.id;
@@ -1684,14 +1708,15 @@ function renderUnlinkModalTableFromRows(rows, payload) {
   } else {
     unlinkBulkPrimaryId = null;
   }
-  syncUnlinkPrimaryColumn(showPrimary);
+  const includePrimaryCol = rows.length > 1;
   document.getElementById('unlinkSummary').innerHTML =
     `<strong>${n} patient(s) selected in ${groupLabel}</strong>`;
-  const colSpan = showPrimary ? 12 : 11;
+  const colSpan = includePrimaryCol ? 12 : 11;
   document.getElementById('unlinkTblBody').innerHTML = rows.length
-    ? rows.map(({ gid, gname, patient }) => renderUnlinkModalRow(gid, patient, gname, showPrimary)).join('')
+    ? rows.map(({ gid, gname, patient }) => renderUnlinkModalRow(gid, patient, gname, includePrimaryCol)).join('')
     : `<tr><td colspan="${colSpan}" style="text-align:center;padding:24px;color:var(--g40);">No patients to display.</td></tr>`;
   document.querySelectorAll('#unlinkOverlay .col-search input').forEach(i => { i.value = ''; });
+  syncUnlinkPrimaryColumn();
 }
 
 function filterUnlinkTbl(inp) {
@@ -1739,12 +1764,13 @@ function syncUnlinkModalOptions() {
 function finishUnlinkModalOpen() {
   applyUnlinkModalCopy();
   syncUnlinkModalOptions();
+  syncUnlinkModalDefaultBadge();
   selectedTargetGid = null;
   document.getElementById('groupSearchInput').value = '';
   document.getElementById('selectedGroupBanner').classList.remove('visible');
   clearFieldError();
   renderGroupList('');
-  selectUnlinkOpt(1, true);
+  selectUnlinkOpt(isUnlinkBulkMode() ? 2 : 1, true);
   openOverlay('unlinkOverlay');
 }
 
@@ -1895,7 +1921,7 @@ function closeUnlinkModal() {
   selectedTargetGid = null;
   unlinkBulkPatients = null;
   unlinkBulkPrimaryId = null;
-  syncUnlinkPrimaryColumn(false);
+  syncUnlinkPrimaryColumn();
 }
 
 function selectUnlinkOpt(n, silent) {
@@ -1923,6 +1949,8 @@ function selectUnlinkOpt(n, silent) {
 
   // Clear validation state when switching away from option 3
   if (n !== 3 && !silent) clearFieldError();
+
+  syncUnlinkPrimaryColumn();
 }
 
 // ── Group list (inline, no dropdown) ───────────────────────────
