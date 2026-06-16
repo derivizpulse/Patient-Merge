@@ -215,10 +215,28 @@ body{
 
 /* ── PATIENT GROUP CARD ──────────────────────────────────────── */
 .pg-card{min-width:0;--pg-actions-w:200px;}
+.pg-card.cfc-card{
+  overflow:visible;
+  max-height:none;
+  height:auto;
+  flex:0 0 auto;
+}
+.pg-card > .tbl-wrap{
+  flex:0 0 auto;
+  max-height:none;
+  overflow-x:auto;
+  overflow-y:visible;
+}
 .pg-header{
   padding:9px 14px;border-bottom:1px solid var(--g20);background:var(--g05);
 }
 .pg-name{font-weight:700;font-size:var(--text-md);color:var(--g100);display:flex;align-items:center;gap:8px;}
+.pg-name-text{display:inline-flex;align-items:center;gap:6px;}
+.cs-carestack-icon--header{
+  width:1.6rem;
+  height:1.6rem;
+  flex-shrink:0;
+}
 .pg-count{background:var(--g10);color:var(--g60);border-radius:var(--r-pill);padding:1px 8px;font-size:var(--text-sm);font-weight:600;}
 .add-btn{
   display:flex;align-items:center;gap:4px;
@@ -237,9 +255,8 @@ body{
 }
 .pg-card .tbl-wrap{scrollbar-gutter:stable;}
 table{border-collapse:collapse;font-size:var(--text-base);}
-/* CareFlow theme uses table-layout:fixed — allow horizontal scroll */
+/* CareFlow theme uses table-layout:fixed — allow horizontal scroll where needed */
 .pg-card .tbl-wrap table,
-.drw-body > .dtbl,
 #createGroupDrawer .cg-section-scroll .dtbl,
 .unlink-tbl-wrap table{
   width:max-content;
@@ -415,21 +432,40 @@ button.cfc-button svg{flex-shrink:0;}
   z-index:1001;
 }
 .drw-overlay.open .drawer{transform:translateX(0);}
-#addDrawer .drawer{width:min(1080px,96vw);}
-#addDrawer .drw-body{overflow-x:hidden;overflow-y:auto;}
-#addDrawer .dtbl{table-layout:fixed;}
+#addDrawer .drawer{width:min(1280px,96vw);}
+#addDrawer .drw-body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#addDrawer .dtbl{
+  width:100% !important;
+  max-width:100%;
+  min-width:0 !important;
+  table-layout:fixed !important;
+}
 #addDrawer .dtbl th{
-  white-space:normal;line-height:1.25;
+  white-space:nowrap;line-height:1.2;
   padding:6px 5px 3px;font-size:9px;
+  overflow:hidden;text-overflow:ellipsis;
 }
 #addDrawer .dtbl td{
-  padding:6px 5px;font-size:11px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:6px 5px;font-size:10.5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 #addDrawer .dtbl th:first-child,
-#addDrawer .dtbl td:first-child{width:34px;padding:6px 4px;}
+#addDrawer .dtbl td:first-child{width:32px;padding:6px 4px;}
+#addDrawer .dtbl th:nth-child(2),#addDrawer .dtbl td:nth-child(2){width:7%;}
+#addDrawer .dtbl th:nth-child(3),#addDrawer .dtbl td:nth-child(3){width:9%;}
+#addDrawer .dtbl th:nth-child(4),#addDrawer .dtbl td:nth-child(4){width:10%;}
+#addDrawer .dtbl th:nth-child(5),#addDrawer .dtbl td:nth-child(5){width:8%;}
+#addDrawer .dtbl th:nth-child(6),#addDrawer .dtbl td:nth-child(6){width:8%;}
+#addDrawer .dtbl th:nth-child(7),#addDrawer .dtbl td:nth-child(7){width:6%;}
+#addDrawer .dtbl th:nth-child(8),#addDrawer .dtbl td:nth-child(8){width:7%;}
+#addDrawer .dtbl th:nth-child(9),#addDrawer .dtbl td:nth-child(9){width:9%;}
+#addDrawer .dtbl th:nth-child(10),#addDrawer .dtbl td:nth-child(10){width:10%;}
+#addDrawer .dtbl th:nth-child(11),#addDrawer .dtbl td:nth-child(11){width:18%;}
+#addDrawer .name-with-cs-icon{min-width:0;max-width:100%;}
 #addDrawer .dcol-search{padding:2px 4px;margin-top:2px;}
-#addDrawer .dcol-search input{width:100%;min-width:0;font-size:10px;}
+#addDrawer .dcol-search input{width:100%;min-width:0;font-size:9px;}
 #createGroupDrawer .drawer{width:min(1320px,98vw);}
 #createGroupDrawer .dtbl{table-layout:auto;}
 #createGroupDrawer .cg-section-scroll{padding:0 4px 10px 12px;}
@@ -954,7 +990,7 @@ button.cfc-button svg{flex-shrink:0;}
 }
 
 .group-card{
-  padding:12px 14px;cursor:pointer;
+  padding:14px 16px;cursor:pointer;
   border-bottom:1px solid var(--g10);
   transition:background .1s,border-left .1s;
   border-left:3px solid transparent;
@@ -964,24 +1000,41 @@ button.cfc-button svg{flex-shrink:0;}
 .group-card.gc-selected{ background:var(--p10);border-left-color:var(--p80); }
 
 .gc-top{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:8px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--g20);
 }
-.gc-name{ font-size:var(--text-md);font-weight:700;color:var(--g100); }
+.gc-primary-label{
+  font-size:var(--text-xs);font-weight:700;color:var(--g60);
+  text-transform:uppercase;letter-spacing:.04em;
+  margin:0 0 6px;line-height:1.35;
+}
+.gc-name{
+  font-size:var(--text-md);font-weight:700;color:var(--g100);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  line-height:1.4;margin:0;
+}
 /* gc-badge replaced by cfc-tag */
 
 .gc-fields{
-  display:grid;grid-template-columns:repeat(7,1fr);
-  gap:5px 12px;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:12px 18px;
+  padding-top:12px;
 }
-.gc-field{ display:flex;flex-direction:column;gap:2px; }
+.gc-field{
+  display:flex;flex-direction:column;gap:5px;
+  min-width:0;
+}
 .gc-field-label{
   font-size:var(--text-xs);font-weight:700;color:var(--g40);
-  text-transform:uppercase;letter-spacing:.4px;
+  text-transform:uppercase;letter-spacing:.35px;
+  line-height:1.35;padding:0;margin:0;
 }
 .gc-field-val{
   font-size:var(--text-base);font-weight:500;color:var(--g100);
-  display:flex;align-items:center;gap:3px;
+  display:flex;align-items:center;gap:4px;
+  line-height:1.45;min-width:0;
 }
 .gc-field-val svg{ width:11px;height:11px;color:var(--g40);flex-shrink:0; }
 
@@ -1491,24 +1544,52 @@ const pending = [
     id:'g1', name:'John Samuel',
     patients:[
       {id:'p1',loc:'Rolla',           patId:'1453463',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Female',type:'Ortho',ssn:'1233242352',mobile:'816 228-2896',email:'johnsamuel@gmail.com', conf:'primary'},
-      {id:'p2',loc:'Rock River Center',patId:'1453463',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Female',type:'Ortho',ssn:'1233242352',mobile:'816 228-2896',email:'johnsamuel@gmail.com', conf:100},
-      {id:'p3',loc:'Osaga Beach',      patId:'4743255',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Male',  type:'Ortho',ssn:'1233242352',mobile:'816 228-2896',email:'johnsamu@gmail.com',   conf:87.5},
-      {id:'p4',loc:'Osaga Beach',      patId:'4743255',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Male',  type:'Ortho',ssn:'9456456456',mobile:'816 228-2896',email:'john@gmail.com',       conf:87.5},
+      {id:'p2',loc:'Rock River Center',patId:'1453463',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Female',type:'Ortho',source:'Source',ssn:'1233242352',mobile:'816 228-2896',email:'johnsamuel@gmail.com', conf:100},
+      {id:'p3',loc:'Osaga Beach',      patId:'4743255',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Male',  type:'Ortho',source:'Source',ssn:'1233242352',mobile:'816 228-2896',email:'johnsamu@gmail.com',   conf:87.5},
+      {id:'p4',loc:'Osaga Beach',      patId:'4743255',first:'John',last:'Samuel',dob:'12/10/1998',gender:'Male',  type:'Ortho',source:'Source',ssn:'9456456456',mobile:'816 228-2896',email:'john@gmail.com',       conf:86},
+      {id:'p10',loc:'Austin',          patId:'1453464',first:'John',last:'Samuel',dob:'04/05/1990',gender:'Male',  type:'General',source:'Source',ssn:'1233242353',mobile:'9495222051',email:'john.doe@example.com', conf:53},
+      {id:'p11',loc:'Dallas',          patId:'1453465',first:'John',last:'Samuel',dob:'06/12/1985',gender:'Female',type:'Ortho',source:'Source',ssn:'1233242354',mobile:'9495222052',email:'sarah.connor@example.com', conf:52},
     ]
   },
   {
     id:'g2', name:'Jessica Alba',
     patients:[
       {id:'p5',loc:'Westside Corner',patId:'8653453',first:'Jessica',last:'Alba',dob:'12/10/1998',gender:'Female',type:'Ortho',ssn:'1233242352',mobile:'352 498-5625',email:'jessicaalba@gmail.com',conf:'primary'},
-      {id:'p6',loc:'Westside Corner',patId:'8653453',first:'Jessica',last:'Alba',dob:'12/10/1998',gender:'Female',type:'Ortho',ssn:'1233242352',mobile:'352 498-5625',email:'jessicaalba@gmail.com',conf:100},
+      {id:'p6',loc:'Westside Corner',patId:'8653453',first:'Jessica',last:'Alba',dob:'12/10/1998',gender:'Female',type:'Ortho',source:'Source',ssn:'1233242352',mobile:'352 498-5625',email:'jessicaalba@gmail.com',conf:100},
+      {id:'p12',loc:'Miami',         patId:'8653454',first:'Jessica',last:'Alba',dob:'12/10/1998',gender:'Female',type:'Ortho',source:'Source',ssn:'1233242352',mobile:'352 498-5626',email:'j.alba@example.com',conf:78},
     ]
   },
   {
     id:'g3', name:'Michael Torres',
     patients:[
-      {id:'p7',loc:'Pine Ridge',       patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:'primary'},
-      {id:'p8',loc:'Northgate Dental', patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:100},
-      {id:'p9',loc:'Northgate Dental', patId:'5543219',first:'Mike',   last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',ssn:'4567890123',mobile:'512 334-9900',email:'mike.t@email.com',     conf:75},
+      {id:'p7',loc:'Pine Ridge',       patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',source:'Source',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:'primary'},
+      {id:'p8',loc:'Northgate Dental', patId:'2234512',first:'Michael',last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',source:'Source',ssn:'4567890123',mobile:'512 334-9900',email:'mtorres@email.com',    conf:100},
+      {id:'p9',loc:'Northgate Dental', patId:'5543219',first:'Mike',   last:'Torres',dob:'03/22/1985',gender:'Male',type:'General',source:'Source',ssn:'4567890123',mobile:'512 334-9900',email:'mike.t@email.com',     conf:75},
+    ]
+  },
+  {
+    id:'g4', name:'Emily Johnson',
+    patients:[
+      {id:'p13',loc:'Rolla',     patId:'2201001',first:'Emily',last:'Johnson',dob:'03/11/1987',gender:'Female',type:'General',ssn:'5556667770',mobile:'8165559900',email:'emily.j@example.com',conf:'primary'},
+      {id:'p14',loc:'Rolla',     patId:'2201001',first:'Emily',last:'Johnson',dob:'03/11/1987',gender:'Female',type:'General',source:'Source',ssn:'5556667770',mobile:'8165559900',email:'emily.j@example.com',conf:100},
+      {id:'p15',loc:'Springfield',patId:'2201002',first:'Emily',last:'Johnson',dob:'03/11/1987',gender:'Female',type:'General',source:'Source',ssn:'5556667771',mobile:'8165559901',email:'emily.j2@example.com',conf:68},
+      {id:'p16',loc:'Columbia',  patId:'2201003',first:'Emily',last:'Johnston',dob:'03/11/1987',gender:'Female',type:'General',source:'Source',ssn:'5556667772',mobile:'8165559902',email:'emily.j3@example.com',conf:55},
+    ]
+  },
+  {
+    id:'g5', name:'Angela White',
+    patients:[
+      {id:'p17',loc:'Nashville', patId:'4423310',first:'Angela',last:'White',dob:'11/30/1996',gender:'Female',type:'General',source:'Source',ssn:'6667778880',mobile:'6155559900',email:'angela.w@example.com',conf:'primary'},
+      {id:'p18',loc:'Nashville', patId:'4423310',first:'Angela',last:'White',dob:'11/30/1996',gender:'Female',type:'General',source:'Source',ssn:'6667778880',mobile:'6155559900',email:'angela.w@example.com',conf:100},
+      {id:'p19',loc:'Memphis',   patId:'4423311',first:'Angela',last:'White',dob:'11/30/1996',gender:'Female',type:'General',source:'Source',ssn:'6667778881',mobile:'6155559901',email:'angela.w2@example.com',conf:71},
+    ]
+  },
+  {
+    id:'g6', name:'Carlos Rivera',
+    patients:[
+      {id:'p20',loc:'Denver', patId:'3312200',first:'Carlos',last:'Rivera',dob:'07/04/1979',gender:'Male',type:'Ortho',ssn:'4443332221',mobile:'7195559900',email:'c.rivera@example.com',conf:'primary'},
+      {id:'p21',loc:'Denver', patId:'3312200',first:'Carlos',last:'Rivera',dob:'07/04/1979',gender:'Male',type:'Ortho',source:'Source',ssn:'4443332221',mobile:'7195559900',email:'c.rivera@example.com',conf:100},
+      {id:'p22',loc:'Boulder',patId:'3312201',first:'Carlos',last:'Rivera',dob:'07/04/1979',gender:'Male',type:'Ortho',source:'Source',ssn:'4443332222',mobile:'7195559901',email:'c.rivera2@example.com',conf:62},
     ]
   },
 ];
@@ -1517,7 +1598,15 @@ const validated = [
     id:'vg1', name:'Sarah Connor',
     patients:[
       {id:'vp1',loc:'South Bay Dental',patId:'9912300',first:'Sarah',last:'Connor',dob:'04/15/1990',gender:'Female',type:'Ortho',ssn:'3214567890',mobile:'619 556-2233',email:'sarah.c@mail.com',conf:'primary'},
-      {id:'vp2',loc:'South Bay Dental',patId:'9912300',first:'Sarah',last:'Connor',dob:'04/15/1990',gender:'Female',type:'Ortho',ssn:'3214567890',mobile:'619 556-2233',email:'sarah.c@mail.com',conf:100},
+      {id:'vp2',loc:'South Bay Dental',patId:'9912300',first:'Sarah',last:'Connor',dob:'04/15/1990',gender:'Female',type:'Ortho',source:'Source',ssn:'3214567890',mobile:'619 556-2233',email:'sarah.c@mail.com',conf:100},
+    ]
+  },
+  {
+    id:'vg2', name:'Marcus Lee',
+    patients:[
+      {id:'vp3',loc:'Portland',patId:'7756640',first:'Marcus',last:'Lee',dob:'06/06/1975',gender:'Male',type:'General',source:'Source',ssn:'9990001110',mobile:'5035559900',email:'marcus.l@example.com',conf:'primary'},
+      {id:'vp4',loc:'Portland',patId:'7756640',first:'Marcus',last:'Lee',dob:'06/06/1975',gender:'Male',type:'General',source:'Source',ssn:'9990001110',mobile:'5035559900',email:'marcus.l@example.com',conf:100},
+      {id:'vp5',loc:'Eugene',  patId:'7756641',first:'Marcus',last:'Lee',dob:'06/06/1975',gender:'Male',type:'General',source:'Source',ssn:'9990001111',mobile:'5035559901',email:'marcus.l2@example.com',conf:64},
     ]
   }
 ];
@@ -1563,6 +1652,17 @@ function carestackIconHtml(extraClass) {
 function patientLastNameCell(p) {
   const icon = isCareStackPatient(p) ? carestackIconHtml('cs-carestack-icon--table') : '';
   return `<span class="name-with-cs-icon">${p.last}${icon}</span>`;
+}
+
+function patientFullNameHtml(p) {
+  const name = `${p.first || ''} ${p.last || ''}`.trim();
+  const icon = isCareStackPatient(p) ? carestackIconHtml('cs-carestack-icon--table') : '';
+  return `<span class="name-with-cs-icon">${name}${icon}</span>`;
+}
+
+function groupNameWithIcon(g) {
+  const icon = groupHasCareStackPatient(g) ? carestackIconHtml('cs-carestack-icon--header') : '';
+  return `<span class="pg-name-text">${g.name}${icon}</span>`;
 }
 
 function patientSourceCell(p) {
@@ -1651,7 +1751,7 @@ let pCount = 233, vCount = 12;
 let unlinkTarget = null;
 let verifyGid = null, verifyToggleEl = null;
 let addGid = null;
-let csReplacePending = null; // { gid, existing, incoming, sourcePicks }
+let csReplacePending = null; // { gid, existing, incoming, sourcePicks?, mode?, unlinkContext? }
 let drwFilters = {}, drwSel = new Set(), drwVisible = pool.map(p=>p.id);
 let groupRowSel = {};
 let cgBaseList = [], cgFilters = {}, cgVisible = [];
@@ -1707,8 +1807,21 @@ function refreshGroupCard(gid) {
   const g = findGroupById(gid);
   const el = document.getElementById('g-' + gid);
   if (!g) { if (el) el.remove(); return; }
+  syncGroupDisplayName(g);
   if (el) el.outerHTML = renderGroup(g);
   syncGroupSelectAllState(gid);
+}
+
+function syncGroupDisplayName(g) {
+  const primary = getPrimaryPatient(g);
+  if (primary) g.name = `${primary.first || ''} ${primary.last || ''}`.trim() || g.name;
+}
+
+function scrollGroupTableToBottom(gid) {
+  requestAnimationFrame(() => {
+    const row = document.querySelector(`#tb-${gid} tr:last-child`);
+    row?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 }
 
 function syncAllGroupCards() {
@@ -1770,7 +1883,7 @@ function renderGroup(g) {
   <div class="cfc-card pg-card" id="g-${g.id}">
     <div class="cfc-card__header pg-header">
       <div class="cfc-card__header-left">
-        <div class="pg-name">${g.name} <span class="cfc-badge cfc-badge--counter-quantity">${g.patients.length}</span></div>
+        <div class="pg-name">${groupNameWithIcon(g)} <span class="cfc-badge cfc-badge--counter-quantity">${g.patients.length}</span></div>
       </div>
       <div class="cfc-card__header-right" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;justify-content:flex-end;">
         ${showBulkActions ? `<div class="pg-bulk-hint"><span>${selLabel}</span><button type="button" onclick="openBulkUnlinkModal('${g.id}')">Remove selected</button><button type="button" onclick="${cross.groupCount > 1 ? 'clearAllGroupSelections' : `clearGroupBulkSel('${g.id}')`}()">Clear${cross.groupCount > 1 ? ' all' : ''}</button></div>` : ''}
@@ -1879,7 +1992,7 @@ function renderRow(g, p) {
     <td><a class="loc-link" href="#" onclick="return false">${p.loc}</a></td>
     <td class="${mm(p.patId,'patId')}">${p.patId}</td>
     <td class="${mm(p.first,'first')}">${p.first}</td>
-    <td class="${mm(p.last,'last')}">${p.last}</td>
+    <td class="${mm(p.last,'last')}">${patientLastNameCell(p)}</td>
     <td class="${mm(p.dob,'dob')}">${p.dob}</td>
     <td class="${mm(p.gender,'gender')}">${p.gender}</td>
     <td><span class="type-cell"><span class="dot ${dot}"></span>${p.type}</span></td>
@@ -2009,7 +2122,7 @@ function renderUnlinkModalRow(gid, p, gname, includeBulkCols) {
     <td><a class="loc-link" href="#" onclick="return false">${p.loc}</a></td>
     <td class="${mm('patId')}">${p.patId}</td>
     <td class="${mm('first')}">${p.first}</td>
-    <td class="${mm('last')}">${p.last}</td>
+    <td class="${mm('last')}">${patientLastNameCell(p)}</td>
     <td class="${mm('dob')}">${p.dob}</td>
     <td class="${mm('gender')}">${p.gender}</td>
     <td><span class="type-cell"><span class="dot ${dot}"></span>${p.type}</span></td>
@@ -2225,13 +2338,25 @@ function doBulkUnlink() {
       const allGs = [...pending, ...validated];
       const target = allGs.find(g => g.id === selectedTargetGid);
       if (!target) return;
+      const csMoving = toRemove.filter(isCareStackPatient);
+      if (csMoving.length > 1) {
+        toast('Only one CareStack patient can be moved at a time', 'warn');
+        return;
+      }
+      if (csMoving.length === 1 && groupHasCareStackPatient(target)) {
+        csReplacePending = {
+          gid: selectedTargetGid,
+          existing: getGroupCareStackPatient(target),
+          incoming: csMoving[0],
+          mode: 'unlink-move',
+          unlinkContext: buildUnlinkMoveContext(csMoving[0])
+        };
+        openCsReplaceModal(csReplacePending.existing, csReplacePending.incoming);
+        return;
+      }
       for (const patient of toRemove) {
         if (target.patients.some(p => String(p.patId) === String(patient.patId))) {
           toast(`Cannot move: Patient ID ${patient.patId} already exists in the target group.`, 'warn');
-          return;
-        }
-        if (isCareStackPatient(patient) && groupHasCareStackPatient(target)) {
-          toast('Cannot move CareStack patient into a group that already has one', 'warn');
           return;
         }
       }
@@ -2354,6 +2479,10 @@ function selectUnlinkOpt(n, silent) {
 
   // Show/hide move section
   document.getElementById('moveSection').classList.toggle('visible', n===3);
+  if (n === 3 && !silent) {
+    const q = document.getElementById('groupSearchInput').value.trim().toLowerCase();
+    renderGroupList(q);
+  }
 
   // Dynamic confirm button label
   const bulk = isUnlinkBulkMode();
@@ -2367,6 +2496,112 @@ function selectUnlinkOpt(n, silent) {
   if (n !== 3 && !silent) clearFieldError();
 
   syncUnlinkPrimaryColumn();
+}
+
+function getUnlinkIncomingCareStack() {
+  return getUnlinkModalPatients().find(isCareStackPatient) || null;
+}
+
+function buildUnlinkMoveContext(incoming) {
+  if (unlinkBulkPatients?.rows?.length) {
+    return {
+      bulk: true,
+      rows: unlinkBulkPatients.rows.map(r => ({ gid: r.gid, patientId: r.patient.id }))
+    };
+  }
+  return { bulk: false, srcGid: unlinkTarget.gid, patientId: incoming.id };
+}
+
+function shouldUnlinkMoveReplaceCareStack(targetGid) {
+  const incoming = getUnlinkIncomingCareStack();
+  if (!incoming) return false;
+  const target = findGroupById(targetGid);
+  return !!(target && getGroupCareStackPatient(target));
+}
+
+function maybeOpenUnlinkCareStackReplace(targetGid) {
+  if (!shouldUnlinkMoveReplaceCareStack(targetGid)) return false;
+  const incoming = getUnlinkIncomingCareStack();
+  const target = findGroupById(targetGid);
+  const existing = getGroupCareStackPatient(target);
+  csReplacePending = {
+    gid: targetGid,
+    existing,
+    incoming,
+    mode: 'unlink-move',
+    unlinkContext: buildUnlinkMoveContext(incoming)
+  };
+  openCsReplaceModal(existing, incoming);
+  return true;
+}
+
+function executeUnlinkMoveWithReplace(pending) {
+  const { gid, existing, incoming, unlinkContext } = pending;
+  const target = findGroupById(gid);
+  if (!target || !existing || !incoming) return;
+
+  if (target.patients.some(p => String(p.patId) === String(incoming.patId) && p.id !== existing.id)) {
+    toast('Patient already exists in the selected merge group', 'warn');
+    return;
+  }
+
+  const removedPatients = [];
+  const affectedSrcGids = new Set();
+
+  if (unlinkContext.bulk) {
+    for (const { gid: srcGid, patientId } of unlinkContext.rows) {
+      const src = findGroupById(srcGid);
+      if (!src) continue;
+      const idx = src.patients.findIndex(p => p.id === patientId);
+      if (idx === -1) continue;
+      const [pt] = src.patients.splice(idx, 1);
+      removedPatients.push(pt);
+      affectedSrcGids.add(srcGid);
+    }
+    for (const srcGid of affectedSrcGids) {
+      const src = findGroupById(srcGid);
+      if (src && !src.patients.some(p => p.conf === 'primary') && src.patients.length) {
+        promoteNextEligiblePrimary(src);
+      }
+    }
+  } else {
+    const src = findGroupById(unlinkContext.srcGid);
+    const idx = src?.patients.findIndex(p => p.id === unlinkContext.patientId);
+    if (idx === -1) return;
+    const [pt] = src.patients.splice(idx, 1);
+    removedPatients.push(pt);
+    affectedSrcGids.add(unlinkContext.srcGid);
+    if (pt.conf === 'primary' && src.patients.length) promoteNextEligiblePrimary(src);
+  }
+
+  const incomingPt = removedPatients.find(p => p.id === incoming.id);
+  if (!incomingPt) return;
+
+  const exIdx = target.patients.findIndex(p => p.id === existing.id);
+  if (exIdx !== -1) target.patients.splice(exIdx, 1);
+
+  incomingPt.conf = 'primary';
+  if (!incomingPt.source) incomingPt.source = 'CareStack';
+  target.patients.push(incomingPt);
+
+  removedPatients.filter(p => p.id !== incomingPt.id).forEach(p => {
+    p.conf = computePatientMatchConfidence(incomingPt, p);
+    target.patients.push(p);
+  });
+  recalcGroupConfidence(target, incomingPt);
+  syncGroupDisplayName(target);
+
+  for (const srcGid of affectedSrcGids) {
+    delete groupRowSel[srcGid];
+    refreshGroupCard(srcGid);
+  }
+  refreshGroupCard(gid);
+  syncAllGroupCards();
+
+  csReplacePending = null;
+  closeCsReplaceModal();
+  closeUnlinkModal();
+  toast('CareStack patient replaced and moved to selected group', 'ok');
 }
 
 // ── Group list (inline, no dropdown) ───────────────────────────
@@ -2390,7 +2625,7 @@ function renderGroupList(q) {
         return true;
       })
       .map(g => {
-        const primary = g.patients.find(p=>p.conf==='primary');
+        const primary = getPrimaryPatient(g);
         return { g, primary, score: null };
       })
       .filter(({g, primary}) => {
@@ -2410,7 +2645,7 @@ function renderGroupList(q) {
 
   list.innerHTML = items.map(({g, primary, score}) => {
     if (!primary) return '';
-    const pname   = `${primary.first} ${primary.last}`;
+    const pnameHtml = patientFullNameHtml(primary);
     const isSel   = g.id === selectedTargetGid;
     const dotCls  = typeDotClass(primary.type);
     const ssnFmt  = primary.ssn ? primary.ssn.replace(/(\d{3})(\d{2})(\d{4})/,'$1-$2-$3') : '—';
@@ -2418,11 +2653,14 @@ function renderGroupList(q) {
       ? `<span class="cfc-tag ${score>=85?'cfc-tag--fill cfc-tag--green':score>=70?'cfc-tag--fill cfc-tag--orange':'cfc-tag--fill cfc-tag--red'}">${score}% match</span>`
       : '';
     return `<div class="group-card ${isSel?'gc-selected':''}" data-gid="${g.id}"
-        onclick="selectTargetGroup('${g.id}','${pname}','${primary.loc}',${g.patients.length})">
+        onclick="selectTargetGroup('${g.id}')">
       <div class="gc-top">
-        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-          <span class="gc-name">${pname}</span>
-          ${matchBadge}
+        <div style="min-width:0;">
+          <div class="gc-primary-label">Primary patient</div>
+          <div class="gc-name">${pnameHtml}
+            <span class="cfc-tag cfc-tag--fill cfc-tag--turquoise">Primary</span>
+            ${matchBadge}
+          </div>
         </div>
         <span class="cfc-tag cfc-tag--fill cfc-tag--turquoise">${g.patients.length} patient${g.patients.length!==1?'s':''}</span>
       </div>
@@ -2462,11 +2700,11 @@ function renderGroupList(q) {
             ${primary.mobile || '—'}
           </span>
         </div>
-        <div class="gc-field" style="grid-column:span 2">
-          <span class="gc-field-label">Email</span>
+        <div class="gc-field">
+          <span class="gc-field-label">Type</span>
           <span class="gc-field-val">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            ${primary.email || '—'}
+            <span class="dot ${dotCls}" style="width:7px;height:7px;flex-shrink:0;"></span>
+            ${primary.type || '—'}
           </span>
         </div>
         <div class="gc-field" style="grid-column:span 2">
@@ -2476,11 +2714,11 @@ function renderGroupList(q) {
             ${primary.loc || '—'}
           </span>
         </div>
-        <div class="gc-field">
-          <span class="gc-field-label">Type</span>
+        <div class="gc-field" style="grid-column:span 3">
+          <span class="gc-field-label">Email</span>
           <span class="gc-field-val">
-            <span class="dot ${dotCls}" style="width:7px;height:7px;flex-shrink:0;"></span>
-            ${primary.type || '—'}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            ${primary.email || '—'}
           </span>
         </div>
         <div class="gc-field">
@@ -2495,18 +2733,24 @@ function renderGroupList(q) {
   }).join('');
 }
 
-function selectTargetGroup(gid, name, loc, cnt) {
+function selectTargetGroup(gid) {
+  const g = findGroupById(gid);
+  const primary = g ? getPrimaryPatient(g) : null;
+  if (!g || !primary) return;
+
   selectedTargetGid = gid;
-  // Update selected state on cards
   document.querySelectorAll('.group-card').forEach(el => {
     el.classList.toggle('gc-selected', el.dataset.gid === gid);
   });
-  // Show banner
+
   const banner = document.getElementById('selectedGroupBanner');
-  document.getElementById('selectedGroupBannerText').textContent =
-    `${name} — ${loc} · ${cnt} patient${cnt!==1?'s':''}`;
+  const cnt = g.patients.length;
+  document.getElementById('selectedGroupBannerText').innerHTML =
+    `<strong>Primary:</strong> ${patientFullNameHtml(primary)} — ${primary.loc || '—'} · ${cnt} patient${cnt !== 1 ? 's' : ''}`;
   banner.classList.add('visible');
   clearFieldError();
+
+  maybeOpenUnlinkCareStackReplace(gid);
 }
 
 function clearSelectedGroup() {
@@ -2561,8 +2805,14 @@ function doUnlink() {
     if (!target) return;
     const patientPeek = src.patients[idx];
     if (isCareStackPatient(patientPeek) && groupHasCareStackPatient(target)) {
-      closeUnlinkModal();
-      toast('Target group already contains a CareStack patient', 'warn');
+      csReplacePending = {
+        gid: selectedTargetGid,
+        existing: getGroupCareStackPatient(target),
+        incoming: patientPeek,
+        mode: 'unlink-move',
+        unlinkContext: buildUnlinkMoveContext(patientPeek)
+      };
+      openCsReplaceModal(csReplacePending.existing, csReplacePending.incoming);
       return;
     }
   }
@@ -2810,6 +3060,12 @@ function addFirstCareStackToGroup(g, csPatient, sourcePicks) {
 function executeCsReplace() {
   const pending = csReplacePending;
   if (!pending) return;
+
+  if (pending.mode === 'unlink-move') {
+    executeUnlinkMoveWithReplace(pending);
+    return;
+  }
+
   const g = findGroupById(pending.gid);
   if (!g) return;
   const idx = g.patients.findIndex(p => p.id === pending.existing.id);
@@ -2819,6 +3075,7 @@ function executeCsReplace() {
   recalcGroupConfidence(g, newPt);
   if (pending.sourcePicks?.length) addSourcePatientsToGroup(g, pending.sourcePicks, newPt);
   refreshGroupCard(pending.gid);
+  scrollGroupTableToBottom(pending.gid);
   csReplacePending = null;
   closeCsReplaceModal();
   closeDrawer();
@@ -2939,7 +3196,7 @@ function doAddFromDrawer() {
   }
 
   if (existingCs && csSelected.length === 1) {
-    csReplacePending = { gid: addGid, existing: existingCs, incoming: csSelected[0], sourcePicks: srcSelected };
+    csReplacePending = { gid: addGid, existing: existingCs, incoming: csSelected[0], sourcePicks: srcSelected, mode: 'drawer' };
     openCsReplaceModal(existingCs, csSelected[0]);
     return;
   }
@@ -2947,6 +3204,7 @@ function doAddFromDrawer() {
   if (!existingCs && csSelected.length === 1) {
     addFirstCareStackToGroup(g, csSelected[0], srcSelected);
     refreshGroupCard(addGid);
+    scrollGroupTableToBottom(addGid);
     closeDrawer();
     toast('CareStack patient added as primary', 'ok');
     return;
@@ -2956,6 +3214,7 @@ function doAddFromDrawer() {
     const anchor = getPrimaryPatient(g);
     addSourcePatientsToGroup(g, srcSelected, anchor);
     refreshGroupCard(addGid);
+    scrollGroupTableToBottom(addGid);
     closeDrawer();
     toast(`${srcSelected.length} source patient(s) added to group`, 'ok');
     return;
@@ -2964,6 +3223,7 @@ function doAddFromDrawer() {
   if (existingCs && !csSelected.length && srcSelected.length) {
     addSourcePatientsToGroup(g, srcSelected, existingCs);
     refreshGroupCard(addGid);
+    scrollGroupTableToBottom(addGid);
     closeDrawer();
     toast(`${srcSelected.length} source patient(s) added to group`, 'ok');
   }
