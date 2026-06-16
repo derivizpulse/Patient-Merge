@@ -415,6 +415,21 @@ button.cfc-button svg{flex-shrink:0;}
   z-index:1001;
 }
 .drw-overlay.open .drawer{transform:translateX(0);}
+#addDrawer .drawer{width:min(1080px,96vw);}
+#addDrawer .drw-body{overflow-x:hidden;overflow-y:auto;}
+#addDrawer .dtbl{table-layout:fixed;}
+#addDrawer .dtbl th{
+  white-space:normal;line-height:1.25;
+  padding:6px 5px 3px;font-size:9px;
+}
+#addDrawer .dtbl td{
+  padding:6px 5px;font-size:11px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#addDrawer .dtbl th:first-child,
+#addDrawer .dtbl td:first-child{width:34px;padding:6px 4px;}
+#addDrawer .dcol-search{padding:2px 4px;margin-top:2px;}
+#addDrawer .dcol-search input{width:100%;min-width:0;font-size:10px;}
 #createGroupDrawer .drawer{width:min(1320px,98vw);}
 #createGroupDrawer .dtbl{table-layout:auto;}
 #createGroupDrawer .cg-section-scroll{padding:0 4px 10px 12px;}
@@ -677,6 +692,186 @@ button.cfc-button svg{flex-shrink:0;}
 }
 .unlink-modal-remove-btn:hover:not(:disabled){color:var(--g80);background:var(--g10);}
 .unlink-modal-remove-btn:disabled{opacity:.35;cursor:not-allowed;}
+
+/* CareStack replace modal — layout helpers only; components from CareFlow */
+#csReplaceOverlay.cfc-modal{
+  z-index:1100;
+  align-items:center;
+  justify-content:center;
+  padding:2.4rem 1.6rem;
+}
+#csReplaceOverlay .cfc-modal__container{
+  width:min(960px,94vw);
+  max-height:min(90vh,840px);
+  margin:auto;
+}
+#csReplaceOverlay .cfc-modal__header{
+  min-height:4.8rem;
+  height:auto;
+  padding:1.4rem 2rem;
+}
+#csReplaceOverlay .cfc-modal__header-content strong{
+  font-size:var(--text-lg);
+  color:var(--g100);
+}
+#csReplaceOverlay .cfc-modal__content-inner{
+  padding:2rem;
+}
+#csReplaceOverlay .cfc-modal__footer{
+  padding:1.4rem 2rem;
+}
+#csReplaceOverlay .cfc-button-group{
+  gap:0.8rem;
+}
+.cs-replace-desc{
+  font-size:var(--text-base);
+  color:var(--g60);
+  line-height:1.6;
+  margin:0 0 2rem;
+  white-space:nowrap;
+}
+.cs-compare-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 3.2rem minmax(0,1fr);
+  column-gap:2rem;
+  align-items:stretch;
+  width:100%;
+}
+.cs-compare-vs{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  font-weight:700;
+  color:var(--g40);
+  font-size:var(--text-sm);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.cs-compare-card.cfc-card{
+  height:100%;
+  border:1px solid #d9dfe7;
+  box-shadow:none;
+}
+.cs-compare-card .cfc-card__header{
+  min-height:auto;
+  padding:1.4rem 1.6rem;
+  align-items:center;
+}
+.cs-compare-card .cfc-card__header-left{
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  flex-wrap:wrap;
+  width:100%;
+}
+.cs-compare-card .cfc-card__content{
+  flex:1;
+}
+.cs-compare-card .cfc-card__content-inner{
+  padding:0;
+}
+.cs-compare-title{
+  font-weight:700;
+  font-size:1.1rem;
+  line-height:1.4;
+  color:var(--g80);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.cs-compare-fields{
+  display:flex;
+  flex-direction:column;
+}
+.cs-compare-field{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:1.6rem;
+  padding:1rem 1.6rem;
+  border-top:1px solid #eceff2;
+}
+.cs-compare-field:first-child{
+  border-top:none;
+}
+.cs-compare-label{
+  flex:0 0 38%;
+  font-size:1.2rem;
+  line-height:1.6rem;
+  color:#5d6f7e;
+}
+.cs-compare-value{
+  flex:1;
+  font-size:1.2rem;
+  line-height:1.6rem;
+  font-weight:600;
+  color:#354756;
+  text-align:right;
+  word-break:break-word;
+}
+.cs-compare-value--name{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:0.6rem;
+}
+.cs-carestack-icon{
+  width:1.8rem;
+  height:1.8rem;
+  border-radius:0.4rem;
+  flex-shrink:0;
+  object-fit:cover;
+}
+.cs-carestack-icon--table{
+  width:1.4rem;
+  height:1.4rem;
+  margin-left:0.35rem;
+  vertical-align:middle;
+  flex-shrink:0;
+}
+.name-with-cs-icon{
+  display:inline-flex;
+  align-items:center;
+}
+.cs-compare-card.is-new{
+  border-color:var(--p60);
+}
+.cs-compare-card.is-new .cfc-card__header{
+  background:var(--p10);
+  border-bottom-color:#b8ecec;
+}
+.drw-cs-hint{
+  padding:14px 18px;
+  border-bottom:1px solid #eef2f6;
+  flex-shrink:0;
+  background:#fafbfc;
+}
+.drw-cs-hint[hidden]{display:none;}
+#addDrawer .drw-cs-hint .cfc-alert{
+  margin:0;
+  padding:12px 16px 12px 18px;
+}
+#addDrawer .drw-cs-hint .cfc-alert .cfc-alert__left{
+  align-items:center;
+  padding:0;
+  column-gap:10px;
+}
+#addDrawer .drw-cs-hint .cfc-alert .cfc-alert__icon{
+  flex-shrink:0;
+  line-height:1;
+  margin-top:0;
+}
+#addDrawer .drw-cs-hint .cfc-alert .cfc-alert__content{
+  row-gap:2px;
+}
+#addDrawer .drw-cs-hint .cfc-alert .cfc-alert__title{
+  line-height:1.35;
+}
+#addDrawer .drw-cs-hint .cfc-alert .cfc-alert__text{
+  line-height:1.45;
+}
+.drw-cs-hint .cfc-alert__text strong{font-weight:600;}
+.drw-cs-disabled{opacity:.55;}
 
 /* patient identity card (legacy) */
 .pt-card{
@@ -1083,11 +1278,35 @@ button.cfc-button svg{flex-shrink:0;}
   </div>
 </div>
 
+<!-- ── CARESTACK REPLACE MODAL ─────────────────────────────────── -->
+<div class="cfc-modal cfc-modal--x-large" id="csReplaceOverlay" onclick="if(event.target===this)closeCsReplaceModal()">
+  <div class="cfc-modal__container">
+    <div class="cfc-modal__header">
+      <div class="cfc-modal__header-content">
+        <strong>Replace CareStack Patient</strong>
+      </div>
+      <button type="button" class="cfc-modal__close" onclick="closeCsReplaceModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="cfc-modal__content">
+      <div class="cfc-modal__content-inner">
+        <p class="cs-replace-desc">This group already has a CareStack patient. Compare the records and choose whether to replace the existing CareStack patient with the newly selected one.</p>
+        <div class="cs-compare-grid" id="csCompareGrid"></div>
+      </div>
+    </div>
+    <div class="cfc-modal__footer">
+      <div class="cfc-button-group cfc-button-group--right">
+        <button type="button" class="cfc-button cfc-button--secondary" onclick="closeCsReplaceModal()">Cancel</button>
+        <button type="button" class="cfc-button cfc-button--primary" onclick="executeCsReplace()">Replace CareStack Patient</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── ADD PATIENT DRAWER ─────────────────────────────────────── -->
 <div class="drw-overlay" id="addDrawer" onclick="if(event.target===this)closeDrawer()">
   <div class="drawer">
     <div class="drw-head">
-      <span class="drw-title">Add Patient</span>
+      <span class="drw-title">Patient Lookup</span>
       <button class="drw-close" onclick="closeDrawer()">✕</button>
     </div>
     <div class="drw-subhead">
@@ -1095,6 +1314,7 @@ button.cfc-button svg{flex-shrink:0;}
       <span class="drw-cnt" id="drwCnt">| 231</span>
       <div class="chips" id="drwChips"></div>
     </div>
+    <div class="drw-cs-hint" id="drwCsHint" hidden></div>
     <div class="drw-body">
       <table class="dtbl">
         <thead>
@@ -1325,12 +1545,113 @@ const pool = [
   {id:'pp20',first:'Sofia',  last:'Chen',    loc:'Minneapolis',    patId:'8867750',dob:'04/18/1999',gender:'Female',type:'Ortho',  ssn:'1112223330',mobile:'6125559900',email:'sofia.c@example.com'},
 ];
 
+function isCareStackPatient(p) {
+  return p?.source === 'CareStack';
+}
+
+function isSourcePatient(p) {
+  return !isCareStackPatient(p);
+}
+
+const CARESTACK_ICON_URL = 'assets/carestack-favicon.png';
+
+function carestackIconHtml(extraClass) {
+  const cls = `cs-carestack-icon${extraClass ? ' ' + extraClass : ''}`;
+  return `<img src="${CARESTACK_ICON_URL}" class="${cls}" alt="" aria-hidden="true">`;
+}
+
+function patientLastNameCell(p) {
+  const icon = isCareStackPatient(p) ? carestackIconHtml('cs-carestack-icon--table') : '';
+  return `<span class="name-with-cs-icon">${p.last}${icon}</span>`;
+}
+
+function patientSourceCell(p) {
+  if (isCareStackPatient(p)) return '';
+  return patientSourceTag(p);
+}
+
+function patientSourceTag(p) {
+  const cs = isCareStackPatient(p);
+  return `<span class="cfc-tag cfc-tag--fill ${cs ? 'cfc-tag--turquoise' : 'cfc-tag--gray'}">${cs ? 'CareStack' : 'Source'}</span>`;
+}
+
+function getGroupCareStackPatient(g) {
+  return g?.patients?.find(isCareStackPatient) || null;
+}
+
+function groupHasCareStackPatient(g) {
+  return !!getGroupCareStackPatient(g);
+}
+
+function getPrimaryPatient(g) {
+  return g?.patients?.find(p => p.conf === 'primary') || g?.patients?.[0] || null;
+}
+
+function sortGroupPatientsPrimaryFirst(g) {
+  if (!g?.patients?.length) return;
+  const idx = g.patients.findIndex(p => p.conf === 'primary');
+  if (idx > 0) {
+    const [primary] = g.patients.splice(idx, 1);
+    g.patients.unshift(primary);
+  }
+}
+
+function recalcGroupConfidence(g, primary) {
+  if (!g || !primary) return;
+  g.patients.forEach(p => {
+    if (p.id === primary.id) p.conf = 'primary';
+    else p.conf = computePatientMatchConfidence(primary, p);
+  });
+  sortGroupPatientsPrimaryFirst(g);
+}
+
+/** Prefer CareStack, then highest confidence score, then first row. */
+function promoteNextEligiblePrimary(g) {
+  if (!g?.patients?.length) return null;
+  const carestack = getGroupCareStackPatient(g);
+  let candidate = carestack;
+  if (!candidate) {
+    candidate = g.patients.reduce((best, p) => {
+      if (!best) return p;
+      const bc = typeof best.conf === 'number' ? best.conf : 0;
+      const pc = typeof p.conf === 'number' ? p.conf : 0;
+      return pc > bc ? p : best;
+    }, null) || g.patients[0];
+  }
+  recalcGroupConfidence(g, candidate);
+  return candidate;
+}
+
+function poolPatientToGroupPatient(p, conf) {
+  return {
+    id: 'a' + Date.now() + Math.random().toString(36).slice(2, 6) + p.id,
+    loc: p.loc, patId: p.patId, first: p.first, last: p.last,
+    dob: p.dob, gender: p.gender, type: p.type, source: p.source || 'Source',
+    ssn: p.ssn, mobile: p.mobile, email: p.email, conf
+  };
+}
+
+function normalizePatientSources() {
+  [...pending, ...validated].forEach(g => {
+    g.patients.forEach(p => {
+      if (!p.source) p.source = p.conf === 'primary' ? 'CareStack' : 'Source';
+    });
+  });
+  const carestackPoolIds = new Set(['pp1', 'pp3', 'pp7', 'pp15', 'pp20']);
+  pool.forEach(p => {
+    if (!p.source) p.source = carestackPoolIds.has(p.id) ? 'CareStack' : 'Source';
+  });
+  [...pending, ...validated].forEach(sortGroupPatientsPrimaryFirst);
+}
+normalizePatientSources();
+
 // ── STATE ──────────────────────────────────────────────────────
 let curTab = 'pending';
 let pCount = 233, vCount = 12;
 let unlinkTarget = null;
 let verifyGid = null, verifyToggleEl = null;
 let addGid = null;
+let csReplacePending = null; // { gid, existing, incoming, sourcePicks }
 let drwFilters = {}, drwSel = new Set(), drwVisible = pool.map(p=>p.id);
 let groupRowSel = {};
 let cgBaseList = [], cgFilters = {}, cgVisible = [];
@@ -1373,7 +1694,7 @@ function syncGroupSelectAllState(gid) {
   const cb = document.getElementById('sa-' + gid);
   if (!cb) return;
   if (!g) { cb.checked = false; cb.indeterminate = false; return; }
-  const selectable = g.patients.filter(p => p.conf !== 'primary');
+  const selectable = g.patients;
   const s = groupRowSel[gid];
   if (!selectable.length) { cb.checked = false; cb.indeterminate = false; return; }
   const n = selectable.filter(p => s && s.has(p.id)).length;
@@ -1408,7 +1729,7 @@ function toggleSelectAllInGroup(gid, checked) {
   const g = findGroupById(gid);
   if (!g) return;
   if (!groupRowSel[gid]) groupRowSel[gid] = new Set();
-  g.patients.filter(p => p.conf !== 'primary').forEach(p => {
+  g.patients.forEach(p => {
     if (checked) groupRowSel[gid].add(p.id);
     else groupRowSel[gid].delete(p.id);
   });
@@ -1437,6 +1758,7 @@ function getCrossGroupSelectionPayload() {
 
 
 function renderGroup(g) {
+  sortGroupPatientsPrimaryFirst(g);
   const isVal = curTab === 'validated';
   const bulkN = groupRowSel[g.id]?.size || 0;
   const cross = getCrossGroupSelectionPayload();
@@ -1461,7 +1783,7 @@ function renderGroup(g) {
     <div class="tbl-wrap">
       <table>
         <thead><tr>
-          <th class="pg-sel-col" title="Select rows (primary excluded)">
+          <th class="pg-sel-col" title="Select rows">
             <label class="cfc-field-check" onclick="event.stopPropagation()">
               <input class="cfc-field-check__input" type="checkbox" id="sa-${g.id}" onchange="toggleSelectAllInGroup('${g.id}',this.checked)" />
               <div class="cfc-field-check__body"></div>
@@ -1542,11 +1864,13 @@ function renderRow(g, p) {
       : `<span class="cfc-tag cfc-tag--fill cfc-tag--turquoise merge-badge">${p.conf}%</span>`;
 
   const rowSel = groupRowSel[g.id]?.has(p.id);
+  const unlinkBtn = `<button class="unlink-btn" title="Unlink" onclick="openUnlink('${p.id}','${p.first} ${p.last}','${p.patId}','${p.loc}','${g.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+             </button>`;
   return `<tr id="r-${p.id}" class="${rowSel ? 'pg-row-selected' : ''}">
     <td class="pg-sel-cell" onclick="event.stopPropagation()">
-      <label class="cfc-field-check" title="${isPrimary ? 'Primary row cannot be selected' : 'Select row'}">
+      <label class="cfc-field-check" title="Select row">
         <input class="cfc-field-check__input" type="checkbox"
-          ${isPrimary ? 'disabled' : ''}
           ${rowSel ? 'checked' : ''}
           onchange="toggleGroupRowSel('${g.id}','${p.id}',this.checked)" />
         <div class="cfc-field-check__body"></div>
@@ -1566,12 +1890,8 @@ function renderRow(g, p) {
     <td class="pg-actions-cell">
       <div class="action-cell">
         <input type="radio" name="pri-${g.id}" ${isPrimary?'checked':''} onchange="setPrimary('${g.id}','${p.id}')"/>
-        ${!isPrimary
-          ? `<button class="unlink-btn" title="Unlink" onclick="openUnlink('${p.id}','${p.first} ${p.last}','${p.patId}','${p.loc}','${g.id}')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-             </button>
-             <button class="mark-primary-btn" onclick="setPrimary('${g.id}','${p.id}')">Mark as Primary</button>`
-          : `<span style="width:20px;display:inline-block"></span>`}
+        ${unlinkBtn}
+        ${!isPrimary ? `<button class="mark-primary-btn" onclick="setPrimary('${g.id}','${p.id}')">Mark as Primary</button>` : ''}
       </div>
     </td>
   </tr>`;
@@ -1603,14 +1923,13 @@ function toggleHipaa(cb) {
 
 // ── PRIMARY ────────────────────────────────────────────────────
 function setPrimary(gid, pid) {
-  const gs = curTab==='pending'?pending:validated;
-  const g = gs.find(x=>x.id===gid); if(!g) return;
-  g.patients.forEach(p => {
-    if (p.id===pid) { p.conf='primary'; }
-    else if (p.conf==='primary') { p.conf=100; }
-  });
+  const g = findGroupById(gid);
+  if (!g) return;
+  const p = g.patients.find(x => x.id === pid);
+  if (!p) return;
+  recalcGroupConfidence(g, p);
   refreshGroupCard(gid);
-  toast('Primary patient updated','ok');
+  toast('Primary patient updated', 'ok');
 }
 
 // ── ENHANCED UNLINK / REASSIGN ─────────────────────────────────
@@ -1671,8 +1990,8 @@ function renderUnlinkModalRow(gid, p, gname, includeBulkCols) {
   const isBulkPrimary = includeBulkCols && unlinkBulkPrimaryId === p.id;
   const removeCell = includeBulkCols
     ? `<td class="unlink-remove-cell" onclick="event.stopPropagation()">
-        <button type="button" class="unlink-modal-remove-btn" title="${isBulkPrimary ? 'Cannot remove the primary patient' : 'Remove from selection'}"
-          ${isBulkPrimary ? 'disabled' : ''} onclick="removeFromUnlinkModal('${p.id}')">
+        <button type="button" class="unlink-modal-remove-btn" title="Remove from selection"
+          onclick="removeFromUnlinkModal('${p.id}')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </td>`
@@ -1720,18 +2039,13 @@ function syncUnlinkRemoveButtons() {
   document.querySelectorAll('#unlinkTblBody tr[data-pid]').forEach(tr => {
     const btn = tr.querySelector('.unlink-modal-remove-btn');
     if (!btn) return;
-    const isPrimary = tr.dataset.pid === unlinkBulkPrimaryId;
-    btn.disabled = isPrimary;
-    btn.title = isPrimary ? 'Cannot remove the primary patient' : 'Remove from selection';
+    btn.disabled = false;
+    btn.title = 'Remove from selection';
   });
 }
 
 function removeFromUnlinkModal(pid) {
   if (!unlinkBulkPatients?.rows?.length) return;
-  if (pid === unlinkBulkPrimaryId) {
-    toast('Cannot remove the primary patient. Select a different primary first.', 'warn');
-    return;
-  }
   const rows = unlinkBulkPatients.rows.filter(r => r.patient.id !== pid);
   if (!rows.length) {
     closeUnlinkModal();
@@ -1916,6 +2230,10 @@ function doBulkUnlink() {
           toast(`Cannot move: Patient ID ${patient.patId} already exists in the target group.`, 'warn');
           return;
         }
+        if (isCareStackPatient(patient) && groupHasCareStackPatient(target)) {
+          toast('Cannot move CareStack patient into a group that already has one', 'warn');
+          return;
+        }
       }
     }
 
@@ -1925,7 +2243,7 @@ function doBulkUnlink() {
       if (idx !== -1) removed.push(src.patients.splice(idx, 1)[0]);
     }
     if (!src.patients.some(p => p.conf === 'primary') && src.patients.length > 0) {
-      src.patients[0].conf = 'primary';
+      promoteNextEligiblePrimary(src);
     }
     perGroupRemoved.push({ gid, removed, src });
     allRemoved.push(...removed);
@@ -2237,11 +2555,23 @@ function doUnlink() {
   // Pull patient out of source group
   const idx = src.patients.findIndex(p => p.id === unlinkTarget.pid);
   if (idx === -1) return;
+
+  if (unlinkOpt === 3) {
+    const target = [...pending, ...validated].find(g => g.id === selectedTargetGid);
+    if (!target) return;
+    const patientPeek = src.patients[idx];
+    if (isCareStackPatient(patientPeek) && groupHasCareStackPatient(target)) {
+      closeUnlinkModal();
+      toast('Target group already contains a CareStack patient', 'warn');
+      return;
+    }
+  }
+
   const [patient] = src.patients.splice(idx, 1);
 
-  // If the removed patient was primary, promote next
+  // If the removed patient was primary, promote next eligible patient
   if (patient.conf === 'primary' && src.patients.length > 0) {
-    src.patients[0].conf = 'primary';
+    promoteNextEligiblePrimary(src);
   }
 
   let successMsg = '';
@@ -2345,54 +2675,223 @@ function doVerify() {
 function openDrawer(gid) {
   closeCreateGroupDrawer();
   addGid = gid;
+  csReplacePending = null;
   drwSel = new Set(); drwFilters = {};
   drwVisible = pool.map(p=>p.id);
   document.querySelectorAll('#addDrawer .dcol-search input').forEach(i=>i.value='');
   document.getElementById('drwChips').innerHTML = '';
+  updateDrwCsHint();
   renderDrwTable();
   updateDrwUI();
   document.getElementById('addDrawer').classList.add('open');
 }
-function closeDrawer() { document.getElementById('addDrawer').classList.remove('open'); }
+function closeDrawer() {
+  document.getElementById('addDrawer').classList.remove('open');
+  csReplacePending = null;
+}
+
+function renderDrwCsHintAlert(variant, title, text) {
+  return `<div class="cfc-alert cfc-alert--${variant}">
+    <div class="cfc-alert__left">
+      <span class="cfc-alert__icon cfl-icon--info-solid" aria-hidden="true"></span>
+      <div class="cfc-alert__content">
+        <div class="cfc-alert__title">${title}</div>
+        <div class="cfc-alert__text">${text}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function updateDrwCsHint() {
+  const el = document.getElementById('drwCsHint');
+  if (!el) return;
+  const g = findGroupById(addGid);
+  const existingCs = g ? getGroupCareStackPatient(g) : null;
+  if (!g) {
+    el.innerHTML = '';
+    el.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = existingCs
+    ? renderDrwCsHintAlert(
+        'caution',
+        'CareStack patient already in this group',
+        'If you select another CareStack patient, it will <strong>replace the existing one</strong>. You may also add source patients at the same time.'
+      )
+    : renderDrwCsHintAlert(
+        'info',
+        'Adding patients to this group',
+        'Only one CareStack patient is allowed per group and it will become the <strong>primary patient</strong>. Source patients can be added freely.'
+      );
+}
+
+function getDrwCareStackSelection() {
+  return [...drwSel].map(id => pool.find(p => p.id === id)).filter(Boolean).find(isCareStackPatient) || null;
+}
+
+function isDrwCareStackCheckboxDisabled(p) {
+  if (!isCareStackPatient(p)) return false;
+  const selectedCs = getDrwCareStackSelection();
+  return !!selectedCs && selectedCs.id !== p.id;
+}
+
+function renderCsCompareField(label, value) {
+  return `<div class="cs-compare-field">
+    <span class="cs-compare-label">${label}</span>
+    <span class="cs-compare-value">${value || '—'}</span>
+  </div>`;
+}
+
+function renderCsNameField(p) {
+  const name = `${p.first || ''} ${p.last || ''}`.trim() || '—';
+  const icon = isCareStackPatient(p) ? carestackIconHtml() : '';
+  return `<div class="cs-compare-field">
+    <span class="cs-compare-label">Name</span>
+    <span class="cs-compare-value cs-compare-value--name"><span>${name}</span>${icon}</span>
+  </div>`;
+}
+
+function renderDrwCompareCard(p, title, isNew) {
+  if (!p) return '';
+  return `<div class="cfc-card cs-compare-card${isNew ? ' is-new' : ''}">
+    <div class="cfc-card__header">
+      <div class="cfc-card__header-left">
+        <span class="cs-compare-title">${title}</span>
+      </div>
+    </div>
+    <div class="cfc-card__content">
+      <div class="cfc-card__content-inner">
+        <div class="cs-compare-fields">
+          ${renderCsCompareField('Location', p.loc)}
+          ${renderCsCompareField('Patient ID', p.patId)}
+          ${renderCsNameField(p)}
+          ${renderCsCompareField('DOB', p.dob)}
+          ${renderCsCompareField('Gender', p.gender)}
+          ${renderCsCompareField('Type', p.type)}
+          ${renderCsCompareField('Mobile', p.mobile)}
+          ${renderCsCompareField('Email', p.email)}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openCsReplaceModal(existing, incoming) {
+  if (!existing || !incoming) return;
+  const grid = document.getElementById('csCompareGrid');
+  if (!grid) return;
+  grid.innerHTML =
+    renderDrwCompareCard(existing, 'Current CareStack patient', false) +
+    '<div class="cs-compare-vs">vs</div>' +
+    renderDrwCompareCard(incoming, 'Selected CareStack patient', true);
+  document.getElementById('csReplaceOverlay')?.classList.add('is-active');
+}
+
+function closeCsReplaceModal() {
+  document.getElementById('csReplaceOverlay')?.classList.remove('is-active');
+  if (!csReplacePending) return;
+  csReplacePending = null;
+}
+
+function addSourcePatientsToGroup(g, sourcePicks, anchor) {
+  sourcePicks.forEach(p => {
+    g.patients.push(poolPatientToGroupPatient(p, computePatientMatchConfidence(anchor, p)));
+  });
+}
+
+function addFirstCareStackToGroup(g, csPatient, sourcePicks) {
+  const newPt = poolPatientToGroupPatient(csPatient, 'primary');
+  g.patients.push(newPt);
+  recalcGroupConfidence(g, newPt);
+  if (sourcePicks.length) addSourcePatientsToGroup(g, sourcePicks, newPt);
+}
+
+function executeCsReplace() {
+  const pending = csReplacePending;
+  if (!pending) return;
+  const g = findGroupById(pending.gid);
+  if (!g) return;
+  const idx = g.patients.findIndex(p => p.id === pending.existing.id);
+  if (idx !== -1) g.patients.splice(idx, 1);
+  const newPt = poolPatientToGroupPatient(pending.incoming, 'primary');
+  g.patients.push(newPt);
+  recalcGroupConfidence(g, newPt);
+  if (pending.sourcePicks?.length) addSourcePatientsToGroup(g, pending.sourcePicks, newPt);
+  refreshGroupCard(pending.gid);
+  csReplacePending = null;
+  closeCsReplaceModal();
+  closeDrawer();
+  toast('CareStack patient replaced and set as primary', 'ok');
+}
 
 function renderDrwTable() {
   const vis = pool.filter(p=>drwVisible.includes(p.id));
   const dot = t => typeDotClass(t);
-  document.getElementById('drwTbody').innerHTML = vis.map(p=>`
-    <tr class="${drwSel.has(p.id)?'sel':''}" onclick="toggleDrwRow('${p.id}',event)">
+  document.getElementById('drwTbody').innerHTML = vis.map(p=>{
+    const csDisabled = isDrwCareStackCheckboxDisabled(p);
+    return `
+    <tr class="${drwSel.has(p.id)?'sel':''}${csDisabled ? ' drw-cs-disabled' : ''}" onclick="toggleDrwRow('${p.id}',event)">
       <td>
         <label class="cfc-field-check" onclick="event.stopPropagation()">
-          <input class="cfc-field-check__input" type="checkbox" ${drwSel.has(p.id)?'checked':''} onchange="onDrwCheck('${p.id}',this.checked)"/>
+          <input class="cfc-field-check__input" type="checkbox" ${drwSel.has(p.id)?'checked':''} ${csDisabled ? 'disabled' : ''} onchange="onDrwCheck('${p.id}',this.checked)"/>
           <div class="cfc-field-check__body"></div>
         </label>
       </td>
-      <td class="dt-link">${p.first}</td>
-      <td class="dt-link">${p.last}</td>
+      <td class="dt-link" title="${p.first}">${p.first}</td>
+      <td class="dt-link" title="${p.last}">${patientLastNameCell(p)}</td>
       <td>${p.loc}</td>
       <td>${p.patId}</td>
       <td>${p.dob}</td>
       <td>${p.gender}</td>
       <td><span class="type-cell"><span class="dot ${dot(p.type)}"></span>${p.type}</span></td>
-      <td class="sensitive">${p.ssn}</td>
-      <td>${p.mobile}</td>
-      <td class="sensitive">${p.email}</td>
-    </tr>`).join('') ||
+      <td class="sensitive" title="${p.ssn}">${p.ssn}</td>
+      <td title="${p.mobile}">${p.mobile}</td>
+      <td class="sensitive" title="${p.email}">${p.email}</td>
+    </tr>`;
+  }).join('') ||
     `<tr><td colspan="11" style="text-align:center;padding:28px;color:#94a3b8">No patients match the filters.</td></tr>`;
 }
 
+function applyDrwCareStackSelectionRules(id, checked) {
+  const p = pool.find(x => x.id === id);
+  if (checked && isCareStackPatient(p)) {
+    [...drwSel].forEach(sid => {
+      if (sid === id) return;
+      const sp = pool.find(x => x.id === sid);
+      if (isCareStackPatient(sp)) drwSel.delete(sid);
+    });
+  }
+  checked ? drwSel.add(id) : drwSel.delete(id);
+}
+
 function toggleDrwRow(id, e) {
-  // Skip if click originated from the checkbox cell (handled by onchange)
   if (e.target.tagName==='INPUT' || e.target.tagName==='LABEL' || e.target.classList.contains('cfc-field-check__body')) return;
-  drwSel.has(id) ? drwSel.delete(id) : drwSel.add(id);
+  const p = pool.find(x => x.id === id);
+  if (!drwSel.has(id) && isDrwCareStackCheckboxDisabled(p)) return;
+  applyDrwCareStackSelectionRules(id, !drwSel.has(id));
   renderDrwTable(); updateDrwUI();
 }
 function onDrwCheck(id, checked) {
-  checked ? drwSel.add(id) : drwSel.delete(id);
+  if (checked && isDrwCareStackCheckboxDisabled(pool.find(x => x.id === id))) return;
+  applyDrwCareStackSelectionRules(id, checked);
   renderDrwTable(); updateDrwUI();
 }
 
 function toggleSelAll(cb) {
-  drwVisible.forEach(id => cb.checked ? drwSel.add(id) : drwSel.delete(id));
+  if (cb.checked) {
+    drwVisible.forEach(id => drwSel.add(id));
+    let firstCs = null;
+    [...drwSel].forEach(id => {
+      const p = pool.find(x => x.id === id);
+      if (isCareStackPatient(p)) {
+        if (!firstCs) firstCs = id;
+        else drwSel.delete(id);
+      }
+    });
+  } else {
+    drwVisible.forEach(id => drwSel.delete(id));
+  }
   renderDrwTable(); updateDrwUI();
 }
 
@@ -2426,24 +2925,48 @@ function removeChip(col) {
 
 function doAddFromDrawer() {
   if (!drwSel.size) { toast('Select at least one patient','info'); return; }
-  const gs = curTab==='pending'?pending:validated;
-  const g = gs.find(x=>x.id===addGid);
-  if (g) {
-    const primaryPt = g.patients.find(q => q.conf === 'primary') || g.patients[0];
-    let tick = 0;
-    pool.filter(p=>drwSel.has(p.id)).forEach(p=>{
-      g.patients.push({
-        id:'a'+(Date.now())+(tick++)+p.id, loc:p.loc, patId:p.patId,
-        first:p.first, last:p.last, dob:p.dob, gender:p.gender,
-        type:p.type, ssn:p.ssn, mobile:p.mobile, email:p.email,
-        conf: computePatientMatchConfidence(primaryPt, p)
-      });
-    });
-    const el = document.getElementById('g-'+addGid);
-    if (el) el.outerHTML = renderGroup(g);
+  const g = findGroupById(addGid);
+  if (!g) return;
+
+  const selected = pool.filter(p => drwSel.has(p.id));
+  const csSelected = selected.filter(isCareStackPatient);
+  const srcSelected = selected.filter(isSourcePatient);
+  const existingCs = getGroupCareStackPatient(g);
+
+  if (csSelected.length > 1) {
+    toast('Only one CareStack patient can be selected at a time', 'warn');
+    return;
   }
-  closeDrawer();
-  toast(`${drwSel.size} patient(s) added to group`, 'ok');
+
+  if (existingCs && csSelected.length === 1) {
+    csReplacePending = { gid: addGid, existing: existingCs, incoming: csSelected[0], sourcePicks: srcSelected };
+    openCsReplaceModal(existingCs, csSelected[0]);
+    return;
+  }
+
+  if (!existingCs && csSelected.length === 1) {
+    addFirstCareStackToGroup(g, csSelected[0], srcSelected);
+    refreshGroupCard(addGid);
+    closeDrawer();
+    toast('CareStack patient added as primary', 'ok');
+    return;
+  }
+
+  if (!existingCs && csSelected.length === 0 && srcSelected.length) {
+    const anchor = getPrimaryPatient(g);
+    addSourcePatientsToGroup(g, srcSelected, anchor);
+    refreshGroupCard(addGid);
+    closeDrawer();
+    toast(`${srcSelected.length} source patient(s) added to group`, 'ok');
+    return;
+  }
+
+  if (existingCs && !csSelected.length && srcSelected.length) {
+    addSourcePatientsToGroup(g, srcSelected, existingCs);
+    refreshGroupCard(addGid);
+    closeDrawer();
+    toast(`${srcSelected.length} source patient(s) added to group`, 'ok');
+  }
 }
 
 // ── CREATE GROUP (page-level, ungrouped patients only) ─────────
@@ -2472,12 +2995,20 @@ function getUngroupedPoolPatients() {
 function cgIsInTop(id) { return cgTopOrder.includes(id); }
 function cgAddToTop(id) {
   if (cgIsInTop(id)) return;
+  const p = cgBaseList.find(x => x.id === id);
+  if (isCareStackPatient(p)) {
+    cgTopOrder = cgTopOrder.filter(pid => !isCareStackPatient(cgBaseList.find(x => x.id === pid)));
+    cgTopPrimaryId = id;
+  }
   cgTopOrder.push(id);
   if (!cgTopPrimaryId) cgTopPrimaryId = id;
+  const cs = cgGetTopPatients().find(isCareStackPatient);
+  if (cs) cgTopPrimaryId = cs.id;
 }
 function cgRemoveFromTop(id) {
   cgTopOrder = cgTopOrder.filter(x => x !== id);
-  if (cgTopPrimaryId === id) cgTopPrimaryId = cgTopOrder.length ? cgTopOrder[0] : null;
+  const cs = cgGetTopPatients().find(isCareStackPatient);
+  cgTopPrimaryId = cs ? cs.id : (cgTopOrder.length ? cgTopOrder[0] : null);
 }
 function cgSetInTop(id, on) { on ? cgAddToTop(id) : cgRemoveFromTop(id); }
 function cgGetTopPatients() {
@@ -2495,8 +3026,8 @@ function setCgTopPrimary(id) {
 function cgRenderPoolRowCells(p) {
   const dot = typeDotClass(p.type);
   return `
-      <td class="dt-link">${p.first}</td>
-      <td class="dt-link">${p.last}</td>
+      <td class="dt-link" title="${p.first}">${p.first}</td>
+      <td class="dt-link" title="${p.last}">${patientLastNameCell(p)}</td>
       <td>${p.loc}</td>
       <td>${p.patId}</td>
       <td>${p.dob}</td>
@@ -2572,15 +3103,22 @@ function renderCgTopTable() {
   }).join('');
 }
 
+function cgIsCareStackCheckboxDisabled(p) {
+  if (!isCareStackPatient(p)) return false;
+  if (cgIsInTop(p.id)) return false;
+  return !!cgGetTopPatients().find(isCareStackPatient);
+}
+
 function renderCgTable() {
   const vis = cgBaseList.filter(p => cgVisible.includes(p.id));
   let rows = vis.map(p => {
     const on = cgIsInTop(p.id);
+    const csDisabled = cgIsCareStackCheckboxDisabled(p);
     return `
-    <tr class="${on ? 'sel' : ''}" onclick="toggleCgRow('${p.id}',event)">
+    <tr class="${on ? 'sel' : ''}${csDisabled ? ' drw-cs-disabled' : ''}" onclick="toggleCgRow('${p.id}',event)">
       <td>
         <label class="cfc-field-check" onclick="event.stopPropagation()">
-          <input class="cfc-field-check__input" type="checkbox" ${on ? 'checked' : ''} onchange="onCgCheck('${p.id}',this.checked)"/>
+          <input class="cfc-field-check__input" type="checkbox" ${on ? 'checked' : ''} ${csDisabled ? 'disabled' : ''} onchange="onCgCheck('${p.id}',this.checked)"/>
           <div class="cfc-field-check__body"></div>
         </label>
       </td>
@@ -2605,10 +3143,17 @@ function toggleCgTopRow(id, e) {
 function onCgTopCheck(id, checked) { cgSetInTop(id, checked); syncCgTables(); }
 function toggleCgRow(id, e) {
   if (e.target.tagName==='INPUT' || e.target.tagName==='LABEL' || e.target.classList.contains('cfc-field-check__body')) return;
+  const p = cgBaseList.find(x => x.id === id);
+  if (!cgIsInTop(id) && cgIsCareStackCheckboxDisabled(p)) return;
   cgSetInTop(id, !cgIsInTop(id));
   syncCgTables();
 }
-function onCgCheck(id, checked) { cgSetInTop(id, checked); syncCgTables(); }
+function onCgCheck(id, checked) {
+  const p = cgBaseList.find(x => x.id === id);
+  if (checked && cgIsCareStackCheckboxDisabled(p)) return;
+  cgSetInTop(id, checked);
+  syncCgTables();
+}
 function toggleCgSelAll(cb) {
   cgVisible.forEach(id => cgSetInTop(id, cb.checked));
   syncCgTables();
@@ -2673,25 +3218,37 @@ function doCreateGroupFromDrawer() {
     toast('Select at least two patients to create a merge group', 'info');
     return;
   }
-  const primarySrc = cgGetTopPrimaryPatient() || picks[0];
-  if (!cgTopPrimaryId && primarySrc) cgTopPrimaryId = primarySrc.id;
+  const csPicks = picks.filter(isCareStackPatient);
+  if (csPicks.length > 1) {
+    toast('A merge group can only contain one CareStack patient', 'warn');
+    return;
+  }
+  const primarySrc = csPicks[0] || cgGetTopPrimaryPatient() || picks[0];
+  cgTopPrimaryId = primarySrc.id;
   const ts = Date.now();
   const gid = `g_${ts}`;
-  const patients = picks.map((p, i) => ({
-    id: `np${ts}_${i}_${p.id}`,
-    loc: p.loc,
-    patId: p.patId,
-    first: p.first,
-    last: p.last,
-    dob: p.dob,
-    gender: p.gender,
-    type: p.type,
-    ssn: p.ssn,
-    mobile: p.mobile,
-    email: p.email,
-    conf: p.id === cgTopPrimaryId ? 'primary' : 100
-  }));
-  const primary = patients.find(p => p.conf === 'primary') || patients[0];
+  let primaryPatient = null;
+  const patients = picks.map((p, i) => {
+    const row = {
+      id: `np${ts}_${i}_${p.id}`,
+      loc: p.loc,
+      patId: p.patId,
+      first: p.first,
+      last: p.last,
+      dob: p.dob,
+      gender: p.gender,
+      type: p.type,
+      source: p.source || 'Source',
+      ssn: p.ssn,
+      mobile: p.mobile,
+      email: p.email,
+      conf: 0
+    };
+    if (p.id === primarySrc.id) primaryPatient = row;
+    return row;
+  });
+  recalcGroupConfidence({ patients }, primaryPatient || patients[0]);
+  const primary = primaryPatient || patients[0];
   pending.unshift({ id: gid, name: `${primary.first} ${primary.last}`, patients });
   pCount += 1;
   document.getElementById('pendingPill').textContent = pCount;
@@ -2742,6 +3299,7 @@ document.querySelectorAll('.overlay').forEach(o => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   document.querySelectorAll('.overlay.open,.drw-overlay.open,.cust-overlay.open').forEach(o=>o.classList.remove('open'));
+  closeCsReplaceModal();
   closeDrawer();
   closeCreateGroupDrawer();
   closeCust();

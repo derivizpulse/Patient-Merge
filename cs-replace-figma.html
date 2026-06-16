@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="cfs-theme-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Replace CareStack Patient — Figma Capture</title>
+  <link rel="stylesheet" href="vendor/careflow/styles/theme-light.css" />
+  <style>
+    :root {
+      --text-sm: 12px; --lh-sm: 16px;
+      --text-base: 13px; --lh-base: 18px;
+      --text-md: 14px; --lh-md: 20px;
+      --text-lg: 14px; --lh-lg: 20px;
+      --g40: #8A9AA8;
+      --g60: #5D6F7E;
+      --g80: #354756;
+      --g100: #1A2B3C;
+      --p10: #E0F7F7;
+      --p60: #2BB5B5;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: rgba(26, 43, 60, 0.45);
+      font-family: "Open Sans", sans-serif;
+    }
+    #csReplaceOverlay.cfc-modal {
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+      padding: 2.4rem 1.6rem;
+      display: flex;
+      position: fixed;
+      inset: 0;
+    }
+    #csReplaceOverlay .cfc-modal__container {
+      width: min(960px, 94vw);
+      max-height: min(90vh, 840px);
+      margin: auto;
+    }
+    #csReplaceOverlay .cfc-modal__header {
+      min-height: 4.8rem;
+      height: auto;
+      padding: 1.4rem 2rem;
+    }
+    #csReplaceOverlay .cfc-modal__header-content strong {
+      font-size: var(--text-lg);
+      color: var(--g100);
+    }
+    #csReplaceOverlay .cfc-modal__content-inner {
+      padding: 2rem;
+    }
+    #csReplaceOverlay .cfc-modal__footer {
+      padding: 1.4rem 2rem;
+    }
+    #csReplaceOverlay .cfc-button-group {
+      gap: 0.8rem;
+    }
+    .cs-replace-desc {
+      font-size: var(--text-base);
+      color: var(--g60);
+      line-height: 1.6;
+      margin: 0 0 2rem;
+      white-space: nowrap;
+    }
+    .cs-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 3.2rem minmax(0, 1fr);
+      column-gap: 2rem;
+      align-items: stretch;
+      width: 100%;
+    }
+    .cs-compare-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      font-weight: 700;
+      color: var(--g40);
+      font-size: var(--text-sm);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .cs-compare-card.cfc-card {
+      height: 100%;
+      border: 1px solid #d9dfe7;
+      box-shadow: none;
+    }
+    .cs-compare-card .cfc-card__header {
+      min-height: auto;
+      padding: 1.4rem 1.6rem;
+      align-items: center;
+    }
+    .cs-compare-card .cfc-card__header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .cs-compare-card .cfc-card__content { flex: 1; }
+    .cs-compare-card .cfc-card__content-inner { padding: 0; }
+    .cs-compare-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      color: var(--g80);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .cs-compare-fields { display: flex; flex-direction: column; }
+    .cs-compare-field {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.6rem;
+      padding: 1rem 1.6rem;
+      border-top: 1px solid #eceff2;
+    }
+    .cs-compare-field:first-child { border-top: none; }
+    .cs-compare-label {
+      flex: 0 0 38%;
+      font-size: 1.2rem;
+      line-height: 1.6rem;
+      color: #5d6f7e;
+    }
+    .cs-compare-value {
+      flex: 1;
+      font-size: 1.2rem;
+      line-height: 1.6rem;
+      font-weight: 600;
+      color: #354756;
+      text-align: right;
+      word-break: break-word;
+    }
+    .cs-compare-value--name {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+    .cs-carestack-icon {
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 0.4rem;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .cs-compare-card.is-new { border-color: var(--p60); }
+    .cs-compare-card.is-new .cfc-card__header {
+      background: var(--p10);
+      border-bottom-color: #b8ecec;
+    }
+  </style>
+</head>
+<body>
+  <div class="cfc-modal cfc-modal--x-large is-active" id="csReplaceOverlay">
+    <div class="cfc-modal__container">
+      <div class="cfc-modal__header">
+        <div class="cfc-modal__header-content">
+          <strong>Replace CareStack Patient</strong>
+        </div>
+        <button type="button" class="cfc-modal__close" aria-label="Close">✕</button>
+      </div>
+      <div class="cfc-modal__content">
+        <div class="cfc-modal__content-inner">
+          <p class="cs-replace-desc">This group already has a CareStack patient. Compare the records and choose whether to replace the existing CareStack patient with the newly selected one.</p>
+          <div class="cs-compare-grid">
+            <div class="cfc-card cs-compare-card">
+              <div class="cfc-card__header">
+                <div class="cfc-card__header-left">
+                  <span class="cs-compare-title">Current CareStack patient</span>
+                </div>
+              </div>
+              <div class="cfc-card__content">
+                <div class="cfc-card__content-inner">
+                  <div class="cs-compare-fields">
+                    <div class="cs-compare-field"><span class="cs-compare-label">Location</span><span class="cs-compare-value">Rolla</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Patient ID</span><span class="cs-compare-value">1453463</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Name</span><span class="cs-compare-value cs-compare-value--name"><span>John Samuel</span><img src="assets/carestack-favicon.png" class="cs-carestack-icon" alt="" aria-hidden="true"></span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">DOB</span><span class="cs-compare-value">12/10/1998</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Gender</span><span class="cs-compare-value">Female</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Type</span><span class="cs-compare-value">Ortho</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Mobile</span><span class="cs-compare-value">816 228-2896</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Email</span><span class="cs-compare-value">johnsamuel@gmail.com</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-compare-vs">vs</div>
+            <div class="cfc-card cs-compare-card is-new">
+              <div class="cfc-card__header">
+                <div class="cfc-card__header-left">
+                  <span class="cs-compare-title">Selected CareStack patient</span>
+                </div>
+              </div>
+              <div class="cfc-card__content">
+                <div class="cfc-card__content-inner">
+                  <div class="cs-compare-fields">
+                    <div class="cs-compare-field"><span class="cs-compare-label">Location</span><span class="cs-compare-value">Rolla</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Patient ID</span><span class="cs-compare-value">1453463</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Name</span><span class="cs-compare-value cs-compare-value--name"><span>John Samuel</span><img src="assets/carestack-favicon.png" class="cs-carestack-icon" alt="" aria-hidden="true"></span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">DOB</span><span class="cs-compare-value">12/10/1998</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Gender</span><span class="cs-compare-value">Female</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Type</span><span class="cs-compare-value">Ortho</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Mobile</span><span class="cs-compare-value">9495222050</span></div>
+                    <div class="cs-compare-field"><span class="cs-compare-label">Email</span><span class="cs-compare-value">jessicaalba@gmail.com</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cfc-modal__footer">
+        <div class="cfc-button-group cfc-button-group--right">
+          <button type="button" class="cfc-button cfc-button--secondary">Cancel</button>
+          <button type="button" class="cfc-button cfc-button--primary">Replace CareStack Patient</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
